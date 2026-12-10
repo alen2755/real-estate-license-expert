@@ -274,11 +274,16 @@ def git_commit_push(version, no_push):
          "commit", "-m", f"chore: apply community submission v{version}"])
     if no_push:
         return "skipped"
+    warnings = []
     for remote in ("origin", "github"):
         p = run([GIT, "-C", str(ROOT), "push", remote, "main"])
         if p.returncode != 0:
-            raise RuntimeError(f"push {remote} 失败: {p.stderr[:400]}")
-    return "pushed"
+            # 主仓失败必须中止；镜像失败降级为警告，不阻断知识入库。
+            if remote == "github":
+                warnings.append("GitHub 镜像推送失败（检查凭据），CNB 主仓已更新")
+            else:
+                raise RuntimeError(f"push {remote} 失败: {p.stderr[:400]}")
+    return "pushed" + ("; warnings: " + " | ".join(warnings) if warnings else "")
 
 
 def feedback(number, version, kind):

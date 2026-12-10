@@ -11,6 +11,7 @@
 - 投稿入口：CNB `.cnb/ISSUE_TEMPLATE/` 四类 YAML 表单（城市参数/卡点/案例/纠错），正文写入机器锚点；GitHub 镜像用引导模板跳回主仓。
 - 自动更新：`scripts/sync_submissions.py` 实现扫描→草稿→校验→入库→升版本→双仓推送→回评关单；人工闸口为「已审核」标签，纠错类只生成补丁不覆盖原文。
 - 新增 `submission-workflow.md` 流程文档；SKILL.md / Agent MD / README 挂载投稿入口。
+- 健壮性：GitHub 镜像推送失败降级为警告，不阻断 CNB 主仓入库（镜像凭据需单独配置）。
 
 ## v1.0.8 · 2026-12-10
 
