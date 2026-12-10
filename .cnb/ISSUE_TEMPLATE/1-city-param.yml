@@ -1,0 +1,204 @@
+name: 城市参数投稿
+description: 贡献某城市的预售/现售/工业分割关键参数，填写后由维护者核验并入资产层
+title: "[城市参数] "
+labels:
+  - 投稿
+  - 待审核
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 城市参数投稿
+
+        来源必填；无依据请写「用户实操，需核验」，不要写成官方规定。带 `*` 为必填。
+      includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- SUBMISSION-TYPE: city -->"
+    includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:contributor -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*贡献者"
+      description: 昵称或姓名，将写入 CONTRIBUTORS.md
+      placeholder: 例如 老王 / 杭州-张三
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:date -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*核验日期"
+      description: 参数核实的日期
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:city -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*城市"
+      placeholder: 例如 杭州
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:scope -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: "*适用方向"
+      multiple: true
+      options:
+        - 商品住房预售
+        - 商品住房现售
+        - 工业厂房分割销售
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:policy_basis -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*政策依据（文件名+文号+发布日）"
+      description: 无官方文件写「未找到来源」，并填下方证据等级为用户实操
+      placeholder: 例如 建房规〔2026〕3 号 / 2026-08-28；或：未找到来源
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:official_url -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 官方链接
+      placeholder: https://...（可空）
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:cap_top -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 封顶/形象进度认定
+      placeholder: 例如 屋面结构层混凝土浇筑完成 + 区现场核查；无则写「不适用」
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:deposit_cap -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 现房定金上限
+      placeholder: "例如 3%；无则写「不适用」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:cutoff_date -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 新老划断基准日
+      placeholder: "例如 2026-08-28；无则写「不适用」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:transition_end -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 过渡期截止
+      placeholder: "例如 2027-12-31；无则写「未明确」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:release_point -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 资金解监时点
+      placeholder: 例如 现售备案完成后解除；无则写「未找到来源」
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:regulator -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 预售资金监管机构
+      placeholder: 例如 市住房保障和房产管理局（可空）
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:processing_time -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 办理时限
+      placeholder: "例如 受理后 15 个工作日；未知写「未填」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:fee -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 收费
+      placeholder: "例如 免收；未知写「未填」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:industrial_allowed -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 工业厂房是否允许分割销售
+      placeholder: "允许 / 不允许 / 不适用"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:industrial_ratio -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 工业分割比例上限
+      placeholder: "例如 50%；无则写「不适用」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:industrial_min_area -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 最小分割单元
+      placeholder: "例如 500㎡；无则写「不适用」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:industrial_selfhold -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 自持比例要求
+      placeholder: "例如 50%；无则写「不适用」"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:local_pitfalls -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 本地特有卡点
+      placeholder: 一句话一个坑；无则写「无」
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:evidence_level -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: "*证据等级"
+      options:
+        - 官方文件
+        - 用户实操
+        - 通用做法
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- END-SUBMISSION -->"
+    includeInBody: true

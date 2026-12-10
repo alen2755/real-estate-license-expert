@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-VERSION = "1.0.8"
+VERSION = "1.0.9"
 SOURCE_NOTE = "用户实操填报（2026-12-09），非官方条文；以武汉市住房和城市更新局现行规定为准"
 
 # 材料清单：(材料, 出具部门, 关键要求, 常见退回点, 来源, 需核验)

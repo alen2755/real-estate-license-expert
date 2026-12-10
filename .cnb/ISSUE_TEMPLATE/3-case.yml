@@ -1,0 +1,144 @@
+name: 案例投稿
+description: 贡献一个真实项目案例：项目画像、办理路径、卡点与可复用经验
+title: "[案例] "
+labels:
+  - 投稿
+  - 待审核
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 案例投稿
+
+        项目名称、金额、面积可脱敏；不确定的数据写「待补」，不编造。
+      includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- SUBMISSION-TYPE: case -->"
+    includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:contributor -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*贡献者"
+      placeholder: 例如 老王 / 武汉-李四
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:date -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*投稿日期"
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:alias -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*项目代称（可脱敏）"
+      placeholder: "例如 武汉-工业厂房-A"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:city_area -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*城市／区"
+      placeholder: "例如 武汉 / 洪山区"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:project_type -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: "*项目类型"
+      options:
+        - 商住
+        - 工业
+        - 其他
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:permit_type -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: "*取证类型"
+      options:
+        - 预售许可
+        - 现售备案
+        - 工业分割
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:scale -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: 关键规模
+      placeholder: 例如 建筑面积 3 万㎡；不确定写「待补」
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:path -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*办理路径（关键节点顺序，标并行项）"
+      placeholder: 拿地→…→取证；无则写「待补」
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:blockers -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 卡点与解决
+      placeholder: "卡点｜怎么解决｜耗时（一行一条）"
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:reusable -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*可复用经验"
+      placeholder: 别人遇到同类项目能直接用的判断，一条一行
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:source_note -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*来源与核验"
+      placeholder: "本人经办／他人转述；官方依据；待补缺口"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:public -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: 是否可公开
+      options:
+        - 是
+        - 否（已脱敏）
+  - type: markdown
+    attributes:
+      value: "<!-- END-SUBMISSION -->"
+    includeInBody: true

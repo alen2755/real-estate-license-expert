@@ -3,7 +3,16 @@
 > 每次内容改动必须升版本（plugin.json + scripts/data.py 同步），并在本文件追加一行。
 > 已发布版本不可被小于或等于的版本覆盖（开放平台发布校验要求）。
 
-## v1.0.8 · 2026-12-10（本次）
+## v1.0.9 · 2026-12-10（本次）
+
+**主题：GitHub 镜像 + Issue 投稿模板 + 投稿自动更新**
+
+- 镜像仓：GitHub `alen2755/real-estate-license-expert` 建仓并同步；README 标注主仓/镜像分工。
+- 投稿入口：CNB `.cnb/ISSUE_TEMPLATE/` 四类 YAML 表单（城市参数/卡点/案例/纠错），正文写入机器锚点；GitHub 镜像用引导模板跳回主仓。
+- 自动更新：`scripts/sync_submissions.py` 实现扫描→草稿→校验→入库→升版本→双仓推送→回评关单；人工闸口为「已审核」标签，纠错类只生成补丁不覆盖原文。
+- 新增 `submission-workflow.md` 流程文档；SKILL.md / Agent MD / README 挂载投稿入口。
+
+## v1.0.8 · 2026-12-10
 
 **主题：CNB 主仓落地**
 

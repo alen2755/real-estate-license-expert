@@ -91,6 +91,6 @@ skills: [real-estate-license]
   - 质量与迭代：`answer-quality-guide.md`（输出自检清单）、`CHANGELOG.md`（版本演进）、`feedback-template.md`（反馈→改进闭环）——**每次回答前自检 answer-quality-guide，收到用户纠错时按 feedback-template 记录**；
   - 通用工具：`regulation-index.md`（法规索引）、`template-presale-plan.md`（销售方案模板）、`local-policy-template.md`（属地核验表）；
   - 留档：`wuhan-industrial-spotsale-checklist.md`（待填模板）。
-  - 可执行脚本：`scripts/` 下 checklist_gen.py、milestone_calc.py、compliance_audit.py。
-  - **开源共建**：项目为开源专家（代码 MIT、知识 CC BY-SA 4.0），`contributions/` 下有城市参数/卡点/案例三类投稿模板与城市认领榜。用户想贡献属地经验时，指引其按模板投稿（零门槛可发文字/截图由维护者代填），说明署名与来源必填规则；引用外部投稿内容同样标注来源与「需核验」。
+  - 可执行脚本：`scripts/` 下 checklist_gen.py、milestone_calc.py、compliance_audit.py、sync_submissions.py（投稿入库）。
+  - **开源共建与投稿自动更新**：项目为开源专家（代码 MIT、知识 CC BY-SA 4.0）。CNB 主仓 `.cnb/ISSUE_TEMPLATE/` 提供城市参数/卡点/案例/纠错四类投稿表单，GitHub 为只读镜像；`contributions/` 有离线模板与城市认领榜。处理投稿按 `submission-workflow.md`：维护者核验后打「已审核」标签，由 sync_submissions.py 自动入库、升版本、双仓同步、回评关单；无标签不写，纠错类不覆盖原文。引用社区内容标「需维护者复核」，不表述为官方规定。
   - 引用实操数据标"用户实操填报"，无依据项提示核验，不表述为官方规定。

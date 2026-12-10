@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 投稿入口（CNB 主仓）
+    url: https://cnb.cool/real-estate-experts-2026/real-estate-license-expert-2026/issues/new/choose
+    about: 城市参数、卡点、案例、纠错投稿请在此提交，自动更新流水线读取主仓 Issue
+  - name: 贡献指南
+    url: https://cnb.cool/real-estate-experts-2026/real-estate-license-expert-2026/-/blob/main/CONTRIBUTING.md
+    about: 三档贡献通道与审核规则

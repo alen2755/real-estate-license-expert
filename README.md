@@ -29,7 +29,7 @@
 - 许可路径判定：预售 vs 现售、商住/工业差异、工业厂房不走商品房预售
 - 政策划断：商品住房按 2026-8-28 新老划断；11 城参数 + 全国框架
 - 条件与材料清单：逐项梳理，带证据等级标记
-- 合规自查：3 个脚本，按城市 + 工规证日判定新旧规、定金上限、五段式输出
+- 合规自查：4 个脚本，按城市 + 工规证日判定新旧规、定金上限、五段式输出；投稿入库脚本自动升版本并双仓同步
 - 踩坑红线：来自一线经办的高频退回点与规避动作
 
 使用示例：
@@ -43,18 +43,21 @@
 
 | 方式 | 适合谁 | 操作 |
 |---|---|---|
-| 表单投稿 | 纯业务人员 | 复制 `contributions/*-template.md` 填好，发 Issue 或给维护者；不会填可发截图/文字 |
-| Issue/PR | 会用 Markdown | 填模板放 `contributions/`，提 PR |
-| 代码 | 会写代码 | 改 `scripts/data.py` 城市参数 + 官方来源，PR 前跑 `python3 scripts/compliance_audit.py --city <城市> --json` |
+| CNB Issue 表单 | 所有人（推荐） | 到[主仓投稿页](https://cnb.cool/real-estate-experts-2026/real-estate-license-expert-2026/issues/new/choose)选模板填写；四类：城市参数/卡点/案例/纠错 |
+| 离线模板 | 纯业务人员 | 复制 `contributions/*-template.md` 填好，发文字或截图给维护者代提交 |
+| PR / 代码 | 会 git | 改 `scripts/data.py` 城市参数 + 官方来源，PR 前跑 `python3 scripts/compliance_audit.py --city <城市> --json` |
 
 - 投稿模板：`contributions/city-template.md`（城市参数）、`pitfall-template.md`（卡点）、`case-template.md`（案例）
-- 质量守门：来源必填、无来源标「需核验」、双人复核（详见 `contributions/README.md`）
+- 质量守门：来源必填、无来源标「需核验」、维护者核验后打「已审核」标签（详见 `contributions/README.md`）
 - 城市认领：`contributions/CITY-WANTED.md`
 - 署名：投稿人写入 `CONTRIBUTORS.md` + 各内容头部
 
+**投稿如何变成更新**：Issue 表单写入机器锚点 → 维护者核验并打「已审核」→ 运行 `python3 skills/real-estate-license/scripts/sync_submissions.py --apply --issue N --yes` → 自动写入资产、更新署名与变更记录、升版本、提交并推送 CNB + GitHub、回评关单。完整规则见 `references/submission-workflow.md`。纠错投稿只生成补丁，不覆盖原文。
+
 ## 仓库与许可
 
-- **主仓**：[CNB · real-estate-license-expert-2026](https://cnb.cool/real-estate-experts-2026/real-estate-license-expert-2026)（腾讯系，WorkBuddy 原生连接器支持，国内访问快）；GitHub 镜像待建
+- **主仓**：[CNB · real-estate-license-expert-2026](https://cnb.cool/real-estate-experts-2026/real-estate-license-expert-2026)（腾讯系，WorkBuddy 原生连接器支持，国内访问快）
+- **镜像**：[GitHub · alen2755/real-estate-license-expert](https://github.com/alen2755/real-estate-license-expert)（只读同步；投稿请回主仓）
 - **代码**：MIT（`LICENSE`）｜**知识内容**：CC BY-SA 4.0（`LICENSE-CONTENT.md`）
 - 免责声明：`DISCLAIMER.md`｜变更记录：`references/CHANGELOG.md`
 
@@ -66,9 +69,11 @@ real-estate-license-expert/
 ├── agents/                         # 专家提示词
 ├── skills/real-estate-license/
 │   ├── SKILL.md                    # 资产使用规则
-│   ├── references/                 # 政策/材料/踩坑/案例/质量/变更
-│   └── scripts/                    # 3 个可执行脚本 + data.py
-├── contributions/                  # 投稿模板 + 认领榜
+│   ├── references/                 # 政策/材料/踩坑/案例/质量/变更/投稿流程
+│   └── scripts/                    # 4 个可执行脚本 + data.py
+├── .cnb/ISSUE_TEMPLATE/            # CNB 四类投稿表单（主仓）
+├── .github/ISSUE_TEMPLATE/         # GitHub 镜像引导模板
+├── contributions/                  # 投稿模板 + 认领榜 + 自动入库草稿
 ├── CONTRIBUTING.md / CONTRIBUTORS.md
 ├── LICENSE / LICENSE-CONTENT.md / DISCLAIMER.md
 └── avatars/                        # 头像

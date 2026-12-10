@@ -1,0 +1,110 @@
+name: 卡点投稿
+description: 贡献一个真实踩坑记录：现象、原因、规避办法，来源必填
+title: "[卡点] "
+labels:
+  - 投稿
+  - 待审核
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 卡点投稿
+
+        只收录真实经办或可核实的卡点；原因不确定写「原因待核实」。
+      includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- SUBMISSION-TYPE: pitfall -->"
+    includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:contributor -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*贡献者"
+      placeholder: 例如 老王 / 武汉-李四
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:date -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*投稿日期"
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:city_type -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*城市／项目类型"
+      placeholder: "例如 武汉 / 工业厂房 / 商品住房"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:title -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*坑点标题"
+      placeholder: 一句话说清是什么坑
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:phenomenon -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*现象"
+      placeholder: 例如 材料被退回、窗口不受理、审核卡住
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:cause -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 原因
+      placeholder: 不确定写「原因待核实」
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:workaround -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*规避办法"
+      placeholder: 可操作的前置动作，一行一条
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:source -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*来源与证据等级"
+      placeholder: "例如 官方文件：武政办〔2014〕208号 / 或：本人经办（用户实操）"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:public -->"
+    includeInBody: true
+  - type: dropdown
+    attributes:
+      label: 是否可公开案例细节
+      options:
+        - 是
+        - 否（只留规则）
+  - type: markdown
+    attributes:
+      value: "<!-- END-SUBMISSION -->"
+    includeInBody: true

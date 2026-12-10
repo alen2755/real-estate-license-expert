@@ -18,7 +18,10 @@ description: 房地产销售许可参考资产——全国主要城市预售/现
 - `references/answer-quality-guide.md` — **回答质量自检**：输出前 8 项、四类问题骨架、证据等级、时效规则。**每次回答前自检**。
 - `references/CHANGELOG.md` — **版本演进**：v1.0.0 至今改动与升级规则。
 - `references/feedback-template.md` — **反馈→改进闭环**：反馈台账 + PDCA 流程 + 升级判定表。收到纠错/补充时按此记录。
+- `references/submission-workflow.md` — **投稿自动更新流程**：CNB Issue 模板四类入口、标签闸门（待审核→已审核→已入库）、写入目标、校验规则、回滚。维护者处理投稿时使用。
+- `references/community-city-params.md` — **社区城市参数**：由投稿自动写入；标「社区投稿，需维护者复核」，未复核不作为结论引用。
 - `contributions/`（项目根）— **开源投稿区**：`city-template.md`/`pitfall-template.md`/`case-template.md` 三类模板、`README.md` 投稿说明、`CITY-WANTED.md` 城市认领榜。用户贡献属地经验或问如何参与时使用。
+- `.cnb/ISSUE_TEMPLATE/` — CNB 在线投稿表单（城市参数/卡点/案例/纠错）；`.github/ISSUE_TEMPLATE/` 为镜像仓引导模板。
 
 ## 可执行脚本（scripts/）
 
@@ -29,6 +32,7 @@ description: 房地产销售许可参考资产——全国主要城市预售/现
 | `checklist_gen.py` | 生成材料清单（Markdown/JSON） | `python3 scripts/checklist_gen.py --split` |
 | `milestone_calc.py` | 节点倒排（相对日，可给绝对日期） | `python3 scripts/milestone_calc.py --anchor 2026-12-20` |
 | `compliance_audit.py` | 按项目条件 + 城市 + 取证时点自查：命中红线、新老规判定、定金上限、五段式输出 | `python3 scripts/compliance_audit.py --city 苏州 --permit-date 2026-10-01 --deposit-ratio 0.05 --five-section` |
+| `sync_submissions.py` | 扫描 CNB Issue 投稿、校验来源、入库、升版本、双仓推送、回评关单 | `python3 scripts/sync_submissions.py --scan` ｜ 入库：`--apply --issue N --yes` |
 
 `compliance_audit.py` 关键参数：
 - `--city <城市>`：武汉/北京/上海/广州/深圳/杭州/成都/南京/苏州/重庆/西安；不传只给国家底线。
@@ -52,4 +56,5 @@ description: 房地产销售许可参考资产——全国主要城市预售/现
 8. **质量自检**：输出前按 `answer-quality-guide.md` 8 项过一遍；用户要简短时走"一页纸精简模式"（结论/红线/核验 3 行，保留来源与核验标记）。
 9. **PDCA 迭代**：收到用户纠错/新经验/政策更新，按 `feedback-template.md` 记台账 → 改对应资产 → 升版本（plugin.json + data.py 同步）→ validate/register/package → 更新 `CHANGELOG.md`。同类问题 ≥2 次或结论性错误必须固化，不重复犯。
 10. **时效声明**：政策类回答开头声明"截至 2026-12-10 梳理，须核验属地最新"；落地城市数如引用中指口径标 `[解读]`，不作官方统计。
-11. **开源贡献**：用户想贡献属地经验/问如何参与时，指引 `contributions/` 模板（零门槛可发文字/截图）；强调来源必填、不编造、署名规则（CC BY-SA 4.0）；收到投稿按 `CONTRIBUTING.md` 质检流程并入资产、更新 `CONTRIBUTORS.md`/`CHANGELOG.md`。
+11. **开源贡献**：用户想贡献属地经验/问如何参与时，指引 `contributions/` 模板或 CNB 主仓 Issue 表单（零门槛可发文字/截图）；强调来源必填、不编造、署名规则（CC BY-SA 4.0）。
+12. **投稿自动更新**：处理社区投稿严格按 `submission-workflow.md`：先 `--scan/--draft` 看校验结果，维护者核验后给 Issue 打「已审核」，再 `--apply --issue N --yes`。无「已审核」标签不写；纠错类只生成补丁不覆盖原文；引用社区内容标「需维护者复核」。

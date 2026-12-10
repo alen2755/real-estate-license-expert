@@ -1,0 +1,80 @@
+name: 纠错/补充
+description: 发现已有内容有误或需补充，提交更正（来源必填）
+title: "[纠错] "
+labels:
+  - 纠错
+  - 待审核
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 纠错/补充
+
+        请指向具体文件与条目；无依据的更正不会被合并。
+      includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- SUBMISSION-TYPE: correction -->"
+    includeInBody: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:contributor -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*贡献者"
+      placeholder: 昵称或姓名
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:date -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*日期"
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:target -->"
+    includeInBody: true
+  - type: input
+    attributes:
+      label: "*目标文件与条目"
+      placeholder: "例如 data.py / CITY_PARAMS / 苏州 定金上限"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:original -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: 原文
+      placeholder: 粘贴当前内容
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:corrected -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*建议改为"
+      placeholder: 写明正确内容
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- FIELD:basis -->"
+    includeInBody: true
+  - type: textarea
+    attributes:
+      label: "*依据（文件名+文号/链接，或本人经办说明）"
+      placeholder: 无依据写「未找到来源」，不会合并
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "<!-- END-SUBMISSION -->"
+    includeInBody: true
