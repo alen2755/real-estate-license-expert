@@ -81,7 +81,7 @@ real-estate-license-expert/
 
 ## 头像
 
-⚠️ 当前 `avatars/expert.png` 为占位图（深青底「证」字，512×512）。自动生成曾被权限拒绝，欢迎设计师贡献替换：PNG/JPG、512×512、≤500KB。
+✅ `avatars/expert.png` 为 AI 生成的专业形象图（512×512、约 378 KB）：深青西装顾问，手持许可证文件夹与核查清单，背景含厂房剪影与图纸线稿。欢迎设计师贡献替换：PNG/JPG、512×512、≤500KB。
 
 推荐 prompt：
 
