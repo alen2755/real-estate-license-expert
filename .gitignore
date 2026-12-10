@@ -1,0 +1,11 @@
+# Git / 打包产物不入库
+.git/
+*.zip
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.tmp
+*.log

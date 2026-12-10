@@ -1,0 +1,81 @@
+# 版本演进记录
+
+> 每次内容改动必须升版本（plugin.json + scripts/data.py 同步），并在本文件追加一行。
+> 已发布版本不可被小于或等于的版本覆盖（开放平台发布校验要求）。
+
+## v1.0.8 · 2026-12-10（本次）
+
+**主题：CNB 主仓落地**
+
+- 仓库：CNB `real-estate-experts-2026/real-estate-license-expert-2026`（公开，Owner 权限），README 主仓地址回填。
+- 工程：新增 `.gitignore`（排除 .git / *.zip / __pycache__ 等），源码入库不含打包产物。
+- 验证：版本 1.0.7→1.0.8，待 validate/register/package。
+
+## v1.0.7 · 2026-12-10
+
+**主题：开源化——从个人专家转为社区共建**
+
+- 许可：新增 `LICENSE`（代码 MIT）与 `LICENSE-CONTENT.md`（知识 CC BY-SA 4.0），双许可保护贡献者署名与相同方式共享。
+- 治理：新增 `CONTRIBUTING.md`（三档贡献通道 + 提交自检 + 审核流程）、`CONTRIBUTORS.md`（署名 + 城市认领）、`DISCLAIMER.md`（非官方意见 + 以官方为准）。
+- 投稿区：新增 `contributions/`——城市参数/卡点/案例三类模板 + 投稿说明 + `CITY-WANTED.md` 城市认领榜（武汉已认领，10 城待认领）。
+- 门面：README 改造为开源项目说明（CNB 主仓、贡献入口、目录结构）；专家定位去掉「房地产开发报建」残留标签，替换为「工业地产」。
+- 挂载：Agent MD 与 SKILL.md 增加开源贡献入口与规则 11。
+- 验证：待 validate/register/package。
+
+## v1.0.6 · 2026-12-10
+
+**主题：提升回答质量 + 建立持续迭代机制**
+
+- 质量：新增 `answer-quality-guide.md`（输出前 8 项自检、四类问题骨架、证据等级、时效规则）；Agent MD 加"一页纸精简模式"与"证据等级"规则。
+- 案例：新增 `case-library.md`，收录唯一真实案例（武汉工业厂房现售备案），缺口标 `[待补]`，不编造。
+- 政策：全国框架增量核验至 12-10——12-09/10 无新增官方文件；补 12-07 政治局定调、12 月新落地城市、4 项配套缺口、上海首批土拍风向标、落地城市数口径警示。
+- 迭代机制：新增本 `CHANGELOG.md` + `feedback-template.md`；SKILL.md 增 PDCA 闭环规则。
+- 验证：validate ✅ / register ✅ / package ✅；脚本冒烟通过。
+
+## v1.0.5 · 2026-12-09
+
+**主题：10 城参数接入 + 五段式固化**
+
+- `data.py` 新增 11 城参数（武汉+京沪穗深+杭蓉宁苏渝西）、国家底线、7 城工业分割、住宅节点。
+- `compliance_audit.py` 新增 `--city/--permit-date/--type/--deposit-ratio/--five-section`；8·28 划断以工规证取得日为基准；老项目定金超限降级为提示；工业厂房不判 8·28。
+- 修正 3 处客观性缺陷：跨城市口径、老项目套新规、工业误判划断。
+
+## v1.0.4 · 2026-12-09
+
+**主题：全国政策框架**
+
+- 新增 `national-presale-spotsale-policy.md`：国家框架、10 城对比、三档速查、六城工业分割。
+- SKILL.md/Agent MD 加地域路由；校验注册打包通过。
+
+## v1.0.3 · 2026-12-09
+
+**主题：武汉政策吃透**
+
+- 新增 `wuhan-sales-policy-research.md`：三条制度线、8·28 划断、现售条件、分割体系、经验冲突表。
+- 判断规则升级为武汉实操版。
+
+## v1.0.2 · 2026-12-09
+
+**主题：专家增强**
+
+- 知识资产 +3：`regulation-index.md`、`template-presale-plan.md`、`local-policy-template.md`。
+- 输出规范：结论带 `[法规]/[用户实操]/[通用做法]` 标记，五段式模板。
+- 可执行脚本：`checklist_gen.py`、`milestone_calc.py`、`compliance_audit.py`。
+
+## v1.0.1 · 2026-12-09
+
+- 修复发布阻塞：版本号 1.0.0 不大于平台最新版，递增至 1.0.1。
+
+## v1.0.0 · 2026-12-09
+
+- 初始创建：Agent 型专家「办证通 / 证达」，分类 12-IndustryConsultant。
+- 标签层定位：商住及工业地产预售许可、现售备案办理。
+
+---
+
+## 版本规则
+
+1. 任何 reference、脚本、Agent MD、plugin.json 的实质改动都要升版本。
+2. 递增规则：功能性改动 +0.0.1；重大结构/能力变化 +0.1.0；破坏性变更 +1.0.0。
+3. 升版本后必须同步 `plugin.json` 与 `scripts/data.py` 的 VERSION，再 validate → register → package。
+4. 打包产物写到工作区 `real-estate-license-expert.zip`，供开放平台上传发布。

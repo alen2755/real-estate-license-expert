@@ -1,0 +1,55 @@
+---
+name: real-estate-license
+description: 房地产销售许可参考资产——全国主要城市预售/现售政策框架、武汉政策与实操、工业地块分割销售、可执行脚本。当用户询问预售许可、现售备案、工业厂房分割销售的政策、条件、材料、流程或卡点时使用（武汉优先查本地文件，其他城市查全国框架）。
+---
+
+# 房地产销售许可参考资产
+
+本 skill 存放「办证通」专家的可复用资产（references/）。
+
+## 当前资产
+
+- `references/national-presale-spotsale-policy.md` — **全国政策框架（官方来源，2026-12-09 梳理）**：国家法规层级、建房规〔2026〕3 号、京沪穗深+杭蓉宁苏渝西 10 城细则对比、全国执行参数三档速查、六城工业厂房分割对比。**非武汉城市问题优先查此文件**，区分 `[官方]/[解读]/[需核验]`。
+- `references/wuhan-sales-policy-research.md` — **武汉政策框架（官方来源，2026-12-09 梳理）**：武汉预售/现售/工业厂房分割三条制度线、2026-8-28 新老划断、现售备案条件、分割销售政策体系、用户经验与新政口径冲突表。回答政策/条件类问题时**优先查此文件**，区分 `[官方]/[解读]/[需核验]`。
+- `references/materials-spotsale-wuhan-industrial.md` — **正式参考（用户填报版）**：武汉工业地块现售备案材料、流程、属地政策核验，含案例项目画像。
+- `references/pitfall-log.md` — **正式参考（用户填报版）**：高频退回点、流程卡点、政策边界。
+- `references/wuhan-industrial-spotsale-checklist.md` — 待填模板（已填报，留档）。
+- `references/case-library.md` — **真实案例库**：唯一实操案例（武汉工业厂房现售备案），含项目画像/关键动作/缺口，标 `[待补]` 不编造。
+- `references/answer-quality-guide.md` — **回答质量自检**：输出前 8 项、四类问题骨架、证据等级、时效规则。**每次回答前自检**。
+- `references/CHANGELOG.md` — **版本演进**：v1.0.0 至今改动与升级规则。
+- `references/feedback-template.md` — **反馈→改进闭环**：反馈台账 + PDCA 流程 + 升级判定表。收到纠错/补充时按此记录。
+- `contributions/`（项目根）— **开源投稿区**：`city-template.md`/`pitfall-template.md`/`case-template.md` 三类模板、`README.md` 投稿说明、`CITY-WANTED.md` 城市认领榜。用户贡献属地经验或问如何参与时使用。
+
+## 可执行脚本（scripts/）
+
+纯 Python 标准库，无依赖；数据来自 `scripts/data.py`——用户填报数据 + 全国/武汉政策框架参数，均带来源标注。
+
+| 脚本 | 用途 | 示例 |
+|---|---|---|
+| `checklist_gen.py` | 生成材料清单（Markdown/JSON） | `python3 scripts/checklist_gen.py --split` |
+| `milestone_calc.py` | 节点倒排（相对日，可给绝对日期） | `python3 scripts/milestone_calc.py --anchor 2026-12-20` |
+| `compliance_audit.py` | 按项目条件 + 城市 + 取证时点自查：命中红线、新老规判定、定金上限、五段式输出 | `python3 scripts/compliance_audit.py --city 苏州 --permit-date 2026-10-01 --deposit-ratio 0.05 --five-section` |
+
+`compliance_audit.py` 关键参数：
+- `--city <城市>`：武汉/北京/上海/广州/深圳/杭州/成都/南京/苏州/重庆/西安；不传只给国家底线。
+- `--permit-date YYYY-MM-DD`：建设工程规划许可证取得日，**新老划断的唯一基准**；不传则明确"无法判定"，不假设。
+- `--type industrial`：工业厂房分割（查工业参数，不走住宅定金/封顶逻辑，不判 8-28）。
+- `--deposit-ratio 0.05`：拟收现房定金比例，与城市上限比对；老项目超限降级为提示（新规口径不套老项目）。
+- `--five-section`：一次性输出五段式（结论/依据/红线/节点/核验）。
+- `--json`：结构化输出；`--split/--unfinished/--no-qualification/--first-registration`：用户实操红线条件。
+
+脚本输出中的天数均为用户实测相对值，非法定时限；城市参数均为 2026-12-09 政策梳理，须核验属地最新细则。各脚本完整参数以 `--help` 为准。
+
+## 使用规则
+
+1. 政策/条件/制度定性问题按地域查：武汉 → `wuhan-sales-policy-research.md`；其他城市或全国性问题 → `national-presale-spotsale-policy.md`。三条制度线不可混用（工业厂房不走商品房预售许可）；商品住房按 2026-8-28 划断新老项目。
+2. 引用正式参考时标注「据用户实操填报」；其中标「需核验」「未填」的项，武汉提示以市住房和城市更新局现行规定为准，其他城市提示以项目所在地住建/自然资源部门现行规定为准。跨城市调用 `compliance_audit.py` 时脚本已自动切换口径。
+3. 用户经验与新政口径冲突时（如"现售无需资金监管"仅限工业厂房、商品住房现房有定金监管），必须分场景表述，不可泛化；时效存疑文件（武政规〔2023〕3 号有效期 2 年）提示核验。
+4. 不把用户填报内容表述为官方条文；不编造条款数字、时限、收费。
+5. 用户提供新数据或来源后，更新对应行并补依据，同时更新 `scripts/data.py`。
+6. 回答涉及取证/材料/流程时，按 Agent MD「结构化回答模板」五段输出，每条结论带 `[法规]/[用户实操]/[通用做法]` 标记；政策类加 `[官方]/[需核验]`。
+7. 遇到具体项目自查，优先调 `compliance_audit.py --five-section`：先问城市与工规证取得日（缺一不可判定），再按 `--type` 分流住宅/工业。判定结果仅为辅助，不替代窗口核验。
+8. **质量自检**：输出前按 `answer-quality-guide.md` 8 项过一遍；用户要简短时走"一页纸精简模式"（结论/红线/核验 3 行，保留来源与核验标记）。
+9. **PDCA 迭代**：收到用户纠错/新经验/政策更新，按 `feedback-template.md` 记台账 → 改对应资产 → 升版本（plugin.json + data.py 同步）→ validate/register/package → 更新 `CHANGELOG.md`。同类问题 ≥2 次或结论性错误必须固化，不重复犯。
+10. **时效声明**：政策类回答开头声明"截至 2026-12-10 梳理，须核验属地最新"；落地城市数如引用中指口径标 `[解读]`，不作官方统计。
+11. **开源贡献**：用户想贡献属地经验/问如何参与时，指引 `contributions/` 模板（零门槛可发文字/截图）；强调来源必填、不编造、署名规则（CC BY-SA 4.0）；收到投稿按 `CONTRIBUTING.md` 质检流程并入资产、更新 `CONTRIBUTORS.md`/`CHANGELOG.md`。

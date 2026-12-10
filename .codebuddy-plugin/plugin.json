@@ -1,0 +1,44 @@
+{
+  "name": "real-estate-license-expert",
+  "version": "1.0.8",
+  "description": "Real estate pre-sale and spot-sale permit consultant for residential, commercial and industrial projects.",
+  "author": {
+    "name": "林先生",
+    "email": ""
+  },
+  "agents": ["./agents/real-estate-license-expert.md"],
+  "skills": ["./skills/real-estate-license"],
+
+  "expertType": "agent",
+  "agentName": "real-estate-license-expert",
+
+  "displayName": {
+    "en": "PermitPilot",
+    "zh": "办证通"
+  },
+  "profession": {
+    "en": "Real Estate Sales Permit Consultant",
+    "zh": "房地产预售/现售许可证办理专家"
+  },
+  "displayDescription": {
+    "en": "Specializes in pre-sale and spot-sale permits for residential, commercial and industrial projects, covering filing workflow, document checklists and approval tips.",
+    "zh": "专注商住及工业地产预售许可、现售备案办理，精通报建流程、材料清单与审批要点，助力高效合规取证开盘。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我有一个商住项目准备申请商品房预售许可证，需要满足哪些条件、准备哪些材料？",
+    "en": "My residential-commercial project is applying for a commodity housing pre-sale permit. What conditions must be met and what documents are needed?"
+  },
+  "plugin": "real-estate-license-expert",
+  "tags": [
+    { "en": "Pre-sale Permit", "zh": "预售许可证办理" },
+    { "en": "Spot-sale Recordation", "zh": "现售备案" },
+    { "en": "Industrial Property", "zh": "工业地产" }
+  ],
+  "quickPrompts": [
+    { "en": "My residential-commercial project is applying for a commodity housing pre-sale permit. What conditions must be met and what documents are needed?", "zh": "我有一个商住项目准备申请商品房预售许可证，需要满足哪些条件、准备哪些材料？" },
+    { "en": "What permit does an industrial property project need for sales, and how does spot-sale recordation work?", "zh": "工业地产项目销售需要办什么证？现售备案流程怎么走？" },
+    { "en": "How is industrial plant division-sale registration handled, and what approvals are needed first?", "zh": "工业厂房如何办理分割销售，需要先拿哪些批文？" }
+  ]
+}
