@@ -1,0 +1,2991 @@
+{
+  "schema": [
+    {
+      "field": "city",
+      "type": "string",
+      "meaning": "城市名称，取值限定为 11 城清单",
+      "required": "是",
+      "source_requirement": "城市清单由 Inputs 提供，无需来源"
+    },
+    {
+      "field": "matter",
+      "type": "enum",
+      "meaning": "事项代码：presale / spotsale / industrial",
+      "required": "是",
+      "source_requirement": "三类事项分离规则，无需来源"
+    },
+    {
+      "field": "matter_name_official",
+      "type": "string",
+      "meaning": "事项官方名称（保留官方原文）",
+      "required": "是",
+      "source_requirement": "须对应办事指南或政策原文标题"
+    },
+    {
+      "field": "authority",
+      "type": "string",
+      "meaning": "实施主体 / 受理机构全称",
+      "required": "是",
+      "source_requirement": "须为白名单 A/B/C 官方页面所载"
+    },
+    {
+      "field": "guide_title",
+      "type": "string",
+      "meaning": "来源页面或文件标题（含文号）",
+      "required": "是",
+      "source_requirement": "同上"
+    },
+    {
+      "field": "guide_url",
+      "type": "string",
+      "meaning": "来源完整 URL",
+      "required": "是",
+      "source_requirement": "同上"
+    },
+    {
+      "field": "process_nodes[]",
+      "type": "array",
+      "meaning": "流程节点：seq / node_name / actor / official_text / source_id",
+      "required": "是（无来源时空数组）",
+      "source_requirement": "每个节点须附来源四元组引用"
+    },
+    {
+      "field": "materials[]",
+      "type": "array",
+      "meaning": "材料：seq / material_name / copies / original_or_copy / seal_required / source_id",
+      "required": "是（无来源时空数组）",
+      "source_requirement": "材料名称保留官方原名，不改写字面表述"
+    },
+    {
+      "field": "time_limit",
+      "type": "object",
+      "meaning": "完结时间：statutory / committed / actual_duration / start_point / source_id",
+      "required": "是",
+      "source_requirement": "三列分列；无官方口径写「未找到来源」；实操时长仅采官方公开口径"
+    },
+    {
+      "field": "local_supplement",
+      "type": "string",
+      "meaning": "属地补充：城市特有条目、口径差异、适用条件",
+      "required": "否",
+      "source_requirement": "原文摘录 ≤50 字，附来源引用"
+    },
+    {
+      "field": "status",
+      "type": "enum",
+      "meaning": "已找到官方来源 / 部分字段有官方来源 / 已找到官方来源（区级） / 该事项未见官方制度",
+      "required": "是",
+      "source_requirement": "按实际检索结果填写"
+    },
+    {
+      "field": "conflict_note",
+      "type": "string",
+      "meaning": "口径冲突并列说明",
+      "required": "否",
+      "source_requirement": "冲突时并列全部口径及各自来源，不裁决"
+    }
+  ],
+  "retrieval_date": "2026-12-13",
+  "cities": [
+    "武汉",
+    "北京",
+    "上海",
+    "广州",
+    "深圳",
+    "杭州",
+    "成都",
+    "南京",
+    "苏州",
+    "重庆",
+    "西安"
+  ],
+  "matters": {
+    "presale": "商品住房预售许可",
+    "spotsale": "商品房现售备案",
+    "industrial": "工业厂房分割销售"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "org": "国家政务服务平台（武汉市住房保障和房屋管理局）",
+      "title": "商品房预售许可（事项编码 114201000108849700300011705000001）",
+      "url": "https://gjzwfw.www.gov.cn/fwmh/item/item_114201000108849700300011705000001.do",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·预售许可：机构/材料/法定时限/承诺时限/受理条件",
+      "quote": "承诺办结时限 3 工作日，法定办结时限 20 工作日"
+    },
+    {
+      "id": "S02",
+      "org": "武汉市住房和城市更新局",
+      "title": "商品房现售备案的办理条件？",
+      "url": "https://zgj.wuhan.gov.cn/xxgk/zcfgyjd_1/zcwd/202204/t20220418_1957433.shtml",
+      "publish_date": "2022-04-18",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·现售备案：受理条件",
+      "quote": "现售商品房的房地产开发企业应当具有企业法人营业执照和房地产开发企业资质证书"
+    },
+    {
+      "id": "S03",
+      "org": "武汉市住房和城市更新局等三部门",
+      "title": "关于贯彻落实《关于完善商品住房销售制度的通知》的实施意见",
+      "url": "https://zgj.wuhan.gov.cn/zwdt/tzgg/202609/t20260930_2856363.shtml",
+      "publish_date": "2026-09-30",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·现售备案：制度口径",
+      "quote": "现房销售前，应办理不动产首次登记；销售方案与预售许可（现售备案）审批同步申请、并联办理"
+    },
+    {
+      "id": "S04",
+      "org": "武汉市人民政府办公厅",
+      "title": "市人民政府办公厅关于进一步规范有明确生产用途工业项目分割销售问题的通知（武政办〔2014〕208号）",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202003/t20200316_974448.shtml",
+      "publish_date": "2014-12-24",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·工业厂房分割销售：流程",
+      "quote": "凡同意分割销售的，由市住房保障房管部门进行核准"
+    },
+    {
+      "id": "S05",
+      "org": "武汉市人民政府",
+      "title": "市人民政府关于支持新型工业用地（M0）发展的意见",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/gfxwj/202302/P020230202425881769242.pdf",
+      "publish_date": "2023-01-20",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·工业厂房分割销售：分割条件",
+      "quote": "产业用房分割转让建筑面积不得低于 500 平方米；本意见有效期为 2 年"
+    },
+    {
+      "id": "S06",
+      "org": "北京市政务服务网（北京市住房和城乡建设委员会）",
+      "title": "商品房预售许可（直辖市权限）核发",
+      "url": "https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/6f3f4a40-26f5-4775-9919-36e9682964ae_app.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "北京·预售许可：机构/材料/流程/法定时限/承诺时限",
+      "quote": "法定办结时限 10 工作日，承诺办结时限 10 工作日；受理 1 / 决定 10 / 发证 5"
+    },
+    {
+      "id": "S07",
+      "org": "北京市政务服务网",
+      "title": "商品房现房销售备案",
+      "url": "https://banshi.beijing.gov.cn/pubtask/task/1/110101000000/c0115b99-420a-4699-b49a-940c9072a37e_app.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "北京·现售备案：材料/流程",
+      "quote": "区房屋行政管理部门对申请材料进行审查，符合现房销售条件的，应在 5 个工作日内完成备案"
+    },
+    {
+      "id": "S08",
+      "org": "国家政务服务平台（北京市朝阳区房屋管理局）",
+      "title": "商品房现房销售备案（事项编码 11110105793445914N311071400300001）",
+      "url": "https://gjzwfw.www.gov.cn/fwmh/item/v3/item_11110105793445914N311071400300001.do",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "北京·现售备案：材料/法定时限/承诺时限",
+      "quote": "承诺办结时限 5 工作日，法定办结时限 5 工作日"
+    },
+    {
+      "id": "S09",
+      "org": "北京市住房和城乡建设委员会",
+      "title": "关于进一步加强商品房现房销售管理有关问题的通知（京建发〔2016〕462号）",
+      "url": "https://zjw.beijing.gov.cn/bjjs/xxgk/zcwj2024/qtzcwj/xxyx13/543431307/index.shtml",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "北京·现售备案：材料/办理时限",
+      "quote": "符合现房销售条件的，应在 5 个工作日内完成备案"
+    },
+    {
+      "id": "S10",
+      "org": "上海市一网通办",
+      "title": "商品房预售许可（设区的市级权限）·申请材料目录",
+      "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/11fd817c-8cbb-401b-a4e2-b9baf4449d71",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "上海·预售许可：材料",
+      "quote": "区（县）住房保障和房屋管理局负责审批商品房预售许可"
+    },
+    {
+      "id": "S11",
+      "org": "上海市人民政府",
+      "title": "商品房预售许可（设区的市级权限）",
+      "url": "https://www.shanghai.gov.cn/affairs_affairs/1f70226f893c41a9b26ed56ee4984c27.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "上海·预售许可：流程/受理条件",
+      "quote": "颁证与送达 10 工作日；《商品房预售许可证》直接送达"
+    },
+    {
+      "id": "S12",
+      "org": "上海市一网通办",
+      "title": "商品房销售方案备案·申请材料目录",
+      "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/check/f45a44a7-ab7b-4baa-9b3c-10f9cc545b9a",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "上海·现售备案：材料（销售方案备案）",
+      "quote": "现房商品房销售方案备案申请区县用表；建设工程竣工验收备案证书"
+    },
+    {
+      "id": "S13",
+      "org": "上海市房地产交易中心",
+      "title": "关于印发《上海市商品房销售方案备案管理暂行规定》的通知",
+      "url": "https://www.fangdi.com.cn/service/service_law_detail.html?newsid=913f44f2c1512163",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "上海·现售备案：流程/办理时限",
+      "quote": "区县房屋管理部门应当自受理之日起的十日内，办理商品房销售方案备案"
+    },
+    {
+      "id": "S14",
+      "org": "广东政务服务网（广州市增城区住房和城乡建设局）",
+      "title": "商品房预售许可·增城区",
+      "url": "https://www.gdzwfw.gov.cn/portal/v3/guide/11440118007520404A4440114016001",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "广州·预售许可：机构/法定时限/承诺时限",
+      "quote": "承诺办结时限 5 工作日，法定办结时限 10 工作日"
+    },
+    {
+      "id": "S15",
+      "org": "广东政务服务网（广州市荔湾区住房建设和园林局）",
+      "title": "商品房预售许可·荔湾区（事项版本 19）",
+      "url": "https://static.gdzwfw.gov.cn/portal/wk-pdf?code=11440103007493389X4440114016001&template=guide-v2",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "广州·预售许可：流程/法定时限/承诺时限",
+      "quote": "受理时限 1.5 个工作日；是否告知承诺制 是"
+    },
+    {
+      "id": "S16",
+      "org": "广东政务服务网（广州市住房和城乡建设局）",
+      "title": "商品房买卖合同备案",
+      "url": "https://www.gdzwfw.gov.cn/portal/guide/11440100007482612P3442014013000",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "广州·参考：合同备案（非现售备案事项）",
+      "quote": "承诺办结时限 1 工作日，法定办结时限 20 工作日"
+    },
+    {
+      "id": "S17",
+      "org": "广东政务服务网（深圳市福田区住房和建设局）",
+      "title": "商品房预售许可·福田区（事项版本 29）",
+      "url": "https://static.gdzwfw.gov.cn/portal/guide-pdf/11440304007543278Q4440114016001",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·预售许可：机构/受理条件/法定时限/承诺时限",
+      "quote": "承诺办结时限 4 工作日，法定办结时限 10 工作日"
+    },
+    {
+      "id": "S18",
+      "org": "深圳政务服务网",
+      "title": "商品房预售许可·福田区办理流程",
+      "url": "https://wsbs.sz.gov.cn/shenzhen/project/phoneGuide?code=0075418894440114016001440303",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·预售许可：流程",
+      "quote": "网上预审 2 个工作日（不纳入承诺时限）；审查 2 个工作日；审批 2 个工作日"
+    },
+    {
+      "id": "S19",
+      "org": "深圳政务服务网",
+      "title": "商品房预售许可·龙岗区办理流程",
+      "url": "https://wsbs.sz.gov.cn/shenzhen/project/phoneGuide?code=0755177XT4440114016001440307",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·预售许可：流程",
+      "quote": "审查人员在 4 个工作日内作出审查决定；办结、送达 1 个工作日"
+    },
+    {
+      "id": "S20",
+      "org": "广东政务服务网（深圳市大鹏新区住房和建设局）",
+      "title": "商品房预售许可·大鹏新区",
+      "url": "https://www.gdzwfw.gov.cn/portal/v3/guide/11440300051516031D4440114016001/",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·预售许可：法定时限/承诺时限（区内差异）",
+      "quote": "承诺办结时限 7 工作日，法定办结时限 10 工作日"
+    },
+    {
+      "id": "S21",
+      "org": "广东政务服务网（前海蛇口自贸片区管委会）",
+      "title": "商品房预售许可·前海",
+      "url": "https://www.gdzwfw.gov.cn/portal/v2/guide/12440300553851438E4440114016001",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·预售许可：法定时限/承诺时限（区内差异）",
+      "quote": "承诺办结时限 8 工作日，法定办结时限 10 工作日"
+    },
+    {
+      "id": "S22",
+      "org": "广东政务服务网（深圳市住房和建设局）",
+      "title": "商品房现售备案·深圳市（事项版本 1）",
+      "url": "https://www.gdzwfw.gov.cn/portal/guide/11440300693981103B3442014015001",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·现售备案：机构/法定时限/承诺时限",
+      "quote": "承诺办结时限 3 工作日，法定办结时限 20 工作日；需要提交纸质资料"
+    },
+    {
+      "id": "S23",
+      "org": "广东政务服务网（深圳市南山区住房和建设局）",
+      "title": "商品房现售备案·南山区",
+      "url": "https://www.gdzwfw.gov.cn/portal/v3/guide/11440305007542160G4442014015001",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "深圳·现售备案：法定时限/承诺时限",
+      "quote": "承诺办结时限 3 工作日，法定办结时限 20 工作日"
+    },
+    {
+      "id": "S24",
+      "org": "浙江政务服务网（杭州市住房保障和房产管理局）",
+      "title": "商品房预售许可证核发",
+      "url": "https://www.zjzwfw.gov.cn/zjservice-fe/#/workguide?localInnerCode=df219c2e-c109-41db-8a78-ad1c27f2deea",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "杭州·预售许可：机构/法定时限/承诺时限",
+      "quote": "法定办结时限 10 工作日，承诺办结时限 10 工作日"
+    },
+    {
+      "id": "S25",
+      "org": "杭州市住房保障和房产管理局",
+      "title": "商品房预售许可行政裁量权基准",
+      "url": "https://minyi.zjzwfw.gov.cn/dczjnewls/upload/attachment/30ca9292e36149f187ef880d91011dde.pdf",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "杭州·预售许可：材料/办理时限",
+      "quote": "在法定期限内（10 日内）作出准予预售的行政许可决定"
+    },
+    {
+      "id": "S26",
+      "org": "浙江政务服务网（杭州市余杭区住房和城乡建设局）",
+      "title": "商品房现售初始备案",
+      "url": "https://www.zjzwfw.gov.cn/zjservice-fe/#/workguide?localInnerCode=b8599f6c-bea7-4291-83c1-c27c54159f7a&siteCode=330110000000",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "杭州·现售备案：法定时限/承诺时限",
+      "quote": "法定办结时限 20 工作日，承诺办结时限 即办"
+    },
+    {
+      "id": "S27",
+      "org": "成都市住房和城乡建设局",
+      "title": "成都市商品房预售许可办事指南",
+      "url": "https://cdzj.chengdu.gov.cn/cdzj/c132718/2026-11/02/content_ee47e34e210e4eaa9e97d7dcc1911497.shtml",
+      "publish_date": "2026-11-02",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "成都·预售许可：机构/材料/承诺时间",
+      "quote": "七、承诺时间 受理后 3 个工作日"
+    },
+    {
+      "id": "S28",
+      "org": "四川政务服务网（成都市住房和城乡建设局）",
+      "title": "商品房预售许可·成都市",
+      "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=510100000000&deptCode=2317&itemCode=511A0161600000-510100000000-000-12510100450753659W-2-00&taskType=1",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "成都·预售许可：法定时限/承诺时限",
+      "quote": "法定办结时限 10 个工作日，承诺办结时限 4 个工作日"
+    },
+    {
+      "id": "S29",
+      "org": "成都市住房和城乡建设局",
+      "title": "成都市商品住房现售备案办事指南",
+      "url": "https://cdzj.chengdu.gov.cn/cdzj/c132718/2026-11/02/content_824dce7d65484de39ba13b3510f2576a.shtml",
+      "publish_date": "2026-11-02",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "成都·现售备案：机构/材料/承诺时间",
+      "quote": "七、承诺时间 受理后 3 个工作日；结果文书 商品房现售备案意见书"
+    },
+    {
+      "id": "S30",
+      "org": "江苏政务服务网（南京市住房保障和房产局）",
+      "title": "商品房预售许可·南京市",
+      "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132010001294785933000117050000&type=2&webId=2",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "南京·预售许可：机构/材料/法定时限/承诺时限",
+      "quote": "法定办结时限 10 工作日，承诺办结时限 1 工作日"
+    },
+    {
+      "id": "S31",
+      "org": "江苏政务服务网（南京市住房保障和房产局）",
+      "title": "商品房现售前房地产开发项目手册及符合商品房现售条件的有关证明文件备案·南京市",
+      "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132010001294785933321017036000&webId=2",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "南京·现售备案：材料",
+      "quote": "商品房现售备案表（必要，原件 1 份）"
+    },
+    {
+      "id": "S32",
+      "org": "江苏政务服务网（苏州市住房和城乡建设局）",
+      "title": "商品房预售许可·苏州市",
+      "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=11320500014149869Y3000117050000&iddept_yw_inf=11320500014149869Y300011705000001&ql_kind=01&webId=3",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "苏州·预售许可：机构/受理条件/法定时限/承诺时限",
+      "quote": "法定办结时限 10 工作日，承诺办结时限 3 工作日"
+    },
+    {
+      "id": "S33",
+      "org": "苏州市住房和城乡建设局",
+      "title": "商品房预售许可（复审、终审）·服务清单",
+      "url": "https://zfcjj.suzhou.gov.cn/szszjj/fuwqd/202504/a80c2a98db4e427eb086c564962e8be7.shtml",
+      "publish_date": "2025-04-22",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "苏州·预售许可：法定时限/承诺时限（口径冲突）",
+      "quote": "法定办结时限 10 工作日，承诺办结时限 10 工作日"
+    },
+    {
+      "id": "S34",
+      "org": "江苏政务服务网（苏州市住房和城乡建设局）",
+      "title": "商品房现售前房地产开发项目手册及符合商品房现售条件的有关证明文件备案·苏州市",
+      "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?webId=3&ql_kind=10&iddept_ql_inf=11320500014149869Y3321017036000&type=1",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "苏州·现售备案：材料/流程/法定时限/承诺时限",
+      "quote": "提交 0 工作日 / 受理 1 工作日 / 办结 4 工作日；法定 999 工作日，承诺 5 工作日"
+    },
+    {
+      "id": "S35",
+      "org": "重庆市法规规章规范性文件数据库",
+      "title": "重庆市城镇房地产交易管理条例",
+      "url": "https://fggs.cqrd.gov.cn/details?fileId=47452",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "重庆·预售许可：机构/办理时限",
+      "quote": "住房城乡建设主管部门自收到申请之日起七个工作日内，对符合条件的申请人按项目或者按幢核发商品房预售许可证"
+    },
+    {
+      "id": "S36",
+      "org": "重庆市住房和城乡建设委员会等五部门",
+      "title": "关于贯彻落实《关于完善商品住房销售制度的通知》的实施意见（渝建〔2026〕27号）",
+      "url": "https://zfcxjw.cq.gov.cn/zwgk_166/zfxxgkmls/zcwj/qtwj/202611/t20261106_16367372_jlb.html",
+      "publish_date": "2026-11-06",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "重庆·预售许可：受理条件",
+      "quote": "2026 年 8 月 28 日后新发布国有建设用地使用权出让公告的商品住房项目，申请预售的，单体建筑应完成主体结构封顶"
+    },
+    {
+      "id": "S37",
+      "org": "重庆市住房和城乡建设委员会",
+      "title": "关于完善商品房现房销售备案管理的通知（渝建规〔2026〕5号）",
+      "url": "https://zfcxjw.cq.gov.cn/zwgk_166/zfxxgkmls/zcwj/qtwj/202611/t20261106_16367463_jlb.html",
+      "publish_date": "2026-11-06",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "重庆·现售备案：机构/材料/流程/办理时限",
+      "quote": "自受理申请之日起 2 个工作日内对申请材料进行审核，按幢核发商品房现房销售备案证明"
+    },
+    {
+      "id": "S38",
+      "org": "陕西政务服务网（西安市曲江新区住房和城乡建设局）",
+      "title": "商品房预售许可·曲江新区",
+      "url": "https://zwfw.xa.gov.cn/qujiang/bmbs/aztfl/zyzb8/1570630666285039618.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "西安·预售许可：材料/法定时限/承诺时限",
+      "quote": "法定办结时限 20 个工作日，承诺办结时限 2 个工作日"
+    },
+    {
+      "id": "S39",
+      "org": "陕西政务服务网（西安高新区交通和住房建设局）",
+      "title": "商品房预售许可·高新区",
+      "url": "https://zwfw.xa.gov.cn/gaoxin/bmbs/aztfl/zyzb8/1570535048610861057.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "西安·预售许可：承诺时限（区内差异）",
+      "quote": "法定办结时限 20 个工作日，承诺办结时限 10 个工作日"
+    },
+    {
+      "id": "S40",
+      "org": "陕西政务服务网（西安市住房和城乡建设局·浐灞国际港）",
+      "title": "商品房现售备案",
+      "url": "https://zwfw.xa.gov.cn/chanbaguojigang/bmbs/abm/zfjsj388d/2097342936163368961.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "西安·现售备案：材料/法定时限/承诺时限",
+      "quote": "法定办结时限 20 个工作日，承诺办结时限 5 个工作日"
+    },
+    {
+      "id": "S41",
+      "org": "陕西政务服务网（西安高新区交通和住房建设局）",
+      "title": "商品房现售备案·高新区",
+      "url": "https://zwfw.xa.gov.cn/gaoxin/frbs/frbsabm/gxqjthzfjsj2c64/1570539500705280001.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "西安·现售备案：材料",
+      "quote": "商品房现售备案申请表 原件:1份 纸质 必要"
+    },
+    {
+      "id": "S42",
+      "org": "陕西政务服务网（西咸新区住房和城乡建设局）",
+      "title": "商品房现房销售备案",
+      "url": "https://zwfw.xa.gov.cn/xixianxinqu/bmbs/abm/xxxqzfhcxjsjwwj28ba/1984227693508034562.html",
+      "publish_date": "未找到来源",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "西安·现售备案：法定时限/承诺时限（区内差异）",
+      "quote": "法定办结时限 2 个工作日，承诺办结时限 2 个工作日"
+    },
+    {
+      "id": "S43",
+      "org": "武汉市自然资源和城乡建设局",
+      "title": "国务院令第248号 城市房地产开发经营管理条例",
+      "url": "https://zrzyhgh.wuhan.gov.cn/zwgk_18/zcfgyjd/gtzyl/202001/t20200107_594999.shtml",
+      "publish_date": "2020-01-07",
+      "retrieval_date": "2026-12-13",
+      "covered_fields": "武汉·预售许可：上位法依据",
+      "quote": "房地产开发主管部门应当自收到商品房预售申请之日起 10 日内，作出同意预售或者不同意预售的答复"
+    }
+  ],
+  "records": [
+    {
+      "city": "武汉",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "武汉市住房保障和房屋管理局",
+      "guide_title": "商品房预售许可（国家政务服务平台事项指南）",
+      "guide_url": "https://gjzwfw.www.gov.cn/fwmh/item/item_114201000108849700300011705000001.do",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "申请与受理",
+          "actor": "武汉市住房保障和房屋管理局",
+          "official_text": "受理条件：已交付全部土地使用权出让金，取得土地使用证；持有建设工程规划许可证和施工许可证；拟预售项目工程进度符合要求",
+          "source_id": "S01"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房预售许可申请表",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 2,
+          "material_name": "房地产开发企业营业执照",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 3,
+          "material_name": "房地产开发企业资质证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 4,
+          "material_name": "中华人民共和国不动产权证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 5,
+          "material_name": "《建设工程规划许可证》",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 6,
+          "material_name": "《建筑工程施工许可证》",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 7,
+          "material_name": "建设工程施工合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 8,
+          "material_name": "前期物业服务合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 9,
+          "material_name": "商品房预售方案",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 10,
+          "material_name": "资金监管协议",
+          "copies": "1份",
+          "original_or_copy": "复印件（容缺后补）",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 11,
+          "material_name": "规划方案总平面图",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 12,
+          "material_name": "抵押权人出具的同意销售的书面说明",
+          "copies": "1份",
+          "original_or_copy": "原件（非必要）",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 13,
+          "material_name": "国有土地出让合同",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S01"
+        },
+        {
+          "seq": 14,
+          "material_name": "投入开发建设的资金达到工程建设总投资的25%以上的材料",
+          "copies": "1份",
+          "original_or_copy": "原件（容缺后补）",
+          "seal_required": null,
+          "source_id": "S01"
+        }
+      ],
+      "time_limit": {
+        "statutory": "20 工作日",
+        "committed": "3 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S01"
+      },
+      "local_supplement": "实施意见：2026-08-28 划断，新出让土地项目主体结构应完成屋面结构层混凝土浇筑，经区住房管理部门现场核查 [S03]；上位法《城市房地产开发经营管理条例》第二十四条为 10 日内答复 [S43]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "武汉",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "武汉市住房和城市更新局",
+      "guide_title": "商品房现售备案的办理条件？（政策问答）",
+      "guide_url": "https://zgj.wuhan.gov.cn/xxgk/zcfgyjd_1/zcwd/202204/t20220418_1957433.shtml",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "现房销售方案备案",
+          "actor": "武汉市住房管理部门",
+          "official_text": "房地产开发企业在办理不动产首次登记后，应制定现房销售方案，报市住房管理部门备案后，按现房销售方案组织销售",
+          "source_id": "S03"
+        },
+        {
+          "seq": 2,
+          "node_name": "并联办理",
+          "actor": "武汉市住房管理部门",
+          "official_text": "推行销售方案与预售许可（现售备案）审批同步申请、并联办理，对符合法定条件的项目实行即报即批",
+          "source_id": "S03"
+        }
+      ],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "受理条件 5 项见 [S02]：营业执照与资质证书、土地使用权证书、竣工验收规划条件核实证明及附图 + 湖北省房屋建筑工程和市政基础设施工程竣工验收备案证明书、供水电燃气等配套具备交付条件、物业管理方案已落实",
+      "status": "部分字段有官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "武汉",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": "武汉市人民政府办公厅 / 市住房保障房管部门",
+      "guide_title": "关于进一步规范有明确生产用途工业项目分割销售问题的通知（武政办〔2014〕208号）",
+      "guide_url": "https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202003/t20200316_974448.shtml",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "区级综合审查",
+          "actor": "项目所在区人民政府",
+          "official_text": "组织区国土规划、发展改革、住房保障房管、建设及工业等主管部门，对照规定对项目综合审查，形成分割销售的意见",
+          "source_id": "S04"
+        },
+        {
+          "seq": 2,
+          "node_name": "市级核准",
+          "actor": "市住房保障房管部门",
+          "official_text": "凡同意分割销售的，由市住房保障房管部门进行核准",
+          "source_id": "S04"
+        },
+        {
+          "seq": 3,
+          "node_name": "合同备案",
+          "actor": "区住房保障房管部门",
+          "official_text": "办理合同备案手续时，受让人应提交区工业、科技主管部门出具的拟从事生产活动是否符合产业发展规划的意见",
+          "source_id": "S04"
+        }
+      ],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "M0 新型工业用地：分割转让比例不超过产业用房总计容建筑面积 50%，分割转让建筑面积不得低于 500 平方米，经各区人民政府审查同意 [S05]（该意见注明有效期 2 年，现行效力未找到来源）",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "北京",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "北京市住房和城乡建设委员会",
+      "guide_title": "商品房预售许可（直辖市权限）核发",
+      "guide_url": "https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/6f3f4a40-26f5-4775-9919-36e9682964ae_app.html",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "受理",
+          "actor": "北京市住房和城乡建设委员会",
+          "official_text": "办理时限 1 个工作日；申报材料齐全，符合《城市房地产管理法》要求；办理结果 受理通知书",
+          "source_id": "S06"
+        },
+        {
+          "seq": 2,
+          "node_name": "决定",
+          "actor": "北京市住房和城乡建设委员会",
+          "official_text": "办理时限 10 个工作日；审查标准 材料齐备；办理结果 商品房预售许可审批表",
+          "source_id": "S06"
+        },
+        {
+          "seq": 3,
+          "node_name": "发证",
+          "actor": "北京市住房和城乡建设委员会",
+          "official_text": "办理时限 5 个工作日；送达方式 窗口领取 / 线上下载",
+          "source_id": "S06"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房预售许可证申请表",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S06"
+        },
+        {
+          "seq": 2,
+          "material_name": "办理《商品房预售许可》授权委托书",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S06"
+        },
+        {
+          "seq": 3,
+          "material_name": "营业执照",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S06"
+        },
+        {
+          "seq": 4,
+          "material_name": "北京市国有建设用地使用权出让合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S06"
+        },
+        {
+          "seq": 5,
+          "material_name": "中华人民共和国不动产权证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S06"
+        }
+      ],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "10 工作日（延期事项 5 工作日）",
+        "actual_duration": null,
+        "start_point": "承诺时限为办理流程中「审查与决定」环节的计时时限",
+        "source_id": "S06"
+      },
+      "local_supplement": "《北京市城市房地产转让管理办法》第三十一条：自受理商品房预售申请之日起 10 个工作日内核发商品房预售许可证",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "北京",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "区房屋行政管理部门（北京市住房和城乡建设委员会）",
+      "guide_title": "商品房现房销售备案",
+      "guide_url": "https://banshi.beijing.gov.cn/pubtask/task/1/110101000000/c0115b99-420a-4699-b49a-940c9072a37e_app.html",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "受理",
+          "actor": "区房屋行政管理部门",
+          "official_text": "办理结果 受理通知书；材料应完整、清晰，使用 A4 纸打印或复印",
+          "source_id": "S07"
+        },
+        {
+          "seq": 2,
+          "node_name": "决定",
+          "actor": "区房屋行政管理部门",
+          "official_text": "办理时限 5 个工作日；符合现房销售条件的，应在 5 个工作日内完成备案；办理结果 备案通知书",
+          "source_id": "S07"
+        },
+        {
+          "seq": 3,
+          "node_name": "发证",
+          "actor": "区房屋行政管理部门",
+          "official_text": "办理时限 5 个工作日；窗口领取 / 线上下载",
+          "source_id": "S07"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "授权委托书",
+          "copies": "原件1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S07"
+        },
+        {
+          "seq": 2,
+          "material_name": "现房项目网上签约申请表",
+          "copies": "原件1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S07"
+        },
+        {
+          "seq": 3,
+          "material_name": "一房一价表",
+          "copies": "原件1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S07"
+        },
+        {
+          "seq": 4,
+          "material_name": "居住项目配套设施移交情况确认单",
+          "copies": "原件1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S07"
+        },
+        {
+          "seq": 5,
+          "material_name": "营业执照",
+          "copies": "正本原件1份（仅供查验）",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S07"
+        },
+        {
+          "seq": 6,
+          "material_name": "中华人民共和国房地产开发企业资质证书",
+          "copies": "原件和复印件 2份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S08"
+        },
+        {
+          "seq": 7,
+          "material_name": "中华人民共和国建设工程规划许可证",
+          "copies": "原件和复印件 2份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S08"
+        },
+        {
+          "seq": 8,
+          "material_name": "产权材料：中华人民共和国不动产权证书",
+          "copies": "原件和复印件 2份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S08"
+        },
+        {
+          "seq": 9,
+          "material_name": "产权材料-无不动产权证的：中华人民共和国房屋所有权证",
+          "copies": "原件和复印件 2份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S08"
+        },
+        {
+          "seq": 10,
+          "material_name": "产权材料-无不动产权证的：中华人民共和国国有土地使用证",
+          "copies": "原件和复印件 2份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S08"
+        },
+        {
+          "seq": 11,
+          "material_name": "抵押权人同意抵押房屋销售的声明",
+          "copies": "原件1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S08"
+        }
+      ],
+      "time_limit": {
+        "statutory": "5 工作日",
+        "committed": "5 工作日",
+        "actual_duration": null,
+        "start_point": "承诺时限为办理流程中「审查与决定」环节的计时时限",
+        "source_id": "S08"
+      },
+      "local_supplement": "京建发〔2016〕462号：登录北京市房地产交易管理系统在线申请；备案完成后 3 日内一次性公开销售全部房源 [S09]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "北京",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "上海",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "区（县）住房保障和房屋管理局",
+      "guide_title": "商品房预售许可（设区的市级权限）",
+      "guide_url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/11fd817c-8cbb-401b-a4e2-b9baf4449d71",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "颁证与送达",
+          "actor": "区（县）住房保障和房屋管理局",
+          "official_text": "办理时限 10 工作日；结果名称《商品房预售许可证》；送达方式 直接送达",
+          "source_id": "S11"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "路名（弄）楼牌通知",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 2,
+          "material_name": "商品房预售申请区县用表",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 3,
+          "material_name": "商品住房质量责任承担主体承诺书",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 4,
+          "material_name": "房屋使用公约、前期物业中标证明与所聘物业管理公司签订的前期物业管理服务合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 5,
+          "material_name": "有资质的测绘机构出具工程进度鉴证报告",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 6,
+          "material_name": "与本市房地产项目资金监管的机构签定的预售款监管协议",
+          "copies": "1份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 7,
+          "material_name": "商品房预售方案（应包含沪房管市[2009]213号文规定的内容，按格式文本书写）",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 8,
+          "material_name": "房地产开发企业营业执照",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 9,
+          "material_name": "动迁安置房申请预售还应提交动迁安置房认定单",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 10,
+          "material_name": "建设工程施工许可证",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 11,
+          "material_name": "建筑面积测绘明细表（暂测面积测绘成果报告）",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 12,
+          "material_name": "商品住宅配建保障性住房房源移交认定文件",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 13,
+          "material_name": "建设工程规划许可证",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 14,
+          "material_name": "房地产开发企业资质证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 15,
+          "material_name": "上海市商品房预售项目情况表、网上预约单",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 16,
+          "material_name": "国有土地使用权出让合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 17,
+          "material_name": "水、电、煤等配套已落实的有关材料",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 18,
+          "material_name": "商品房总平面图及分层平面图（建设工程规划许可证附图，请标注门牌号与施工号）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 19,
+          "material_name": "房地产开发企业网上备案认证收件收据",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 20,
+          "material_name": "商品房预售合同文本（含设备与装修标准附件，全装修住宅该附件应使用范本，含特殊约定条款）",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 21,
+          "material_name": "地名使用批准书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 22,
+          "material_name": "销售人员「上岗证」或「岗位资格证书」",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 23,
+          "material_name": "不动产权证（土地证）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S10"
+        },
+        {
+          "seq": 24,
+          "material_name": "住宅项目申请预售还需提供一房一价表",
+          "copies": "1份",
+          "original_or_copy": "原件 2份",
+          "seal_required": null,
+          "source_id": "S10"
+        }
+      ],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": "达到预售标准",
+        "source_id": "S10"
+      },
+      "local_supplement": "受理条件含：商品住房建设完成主体结构封顶并通过验收；商业、办公等其他房屋类型七层以下（含七层）应完成基础工程并施工至主体结构封顶 [S11]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "上海",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "区县房屋管理部门",
+      "guide_title": "商品房销售方案备案（现售）",
+      "guide_url": "https://zwdt.sh.gov.cn/govPortals/bsfw/check/f45a44a7-ab7b-4baa-9b3c-10f9cc545b9a",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "申请",
+          "actor": "区县房屋管理部门",
+          "official_text": "房地产开发企业现售商品房的，在申请新建商品房所有权初始登记前，应持材料向区县房屋管理部门申请办理商品房销售方案的备案手续",
+          "source_id": "S13"
+        },
+        {
+          "seq": 2,
+          "node_name": "备案与出证",
+          "actor": "区县房屋管理部门",
+          "official_text": "应当自受理之日起的十日内，办理商品房销售方案备案，并开具《商品房销售方案备案证明》",
+          "source_id": "S13"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房销售方案备案申请区用表",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 2,
+          "material_name": "网上预约单",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 3,
+          "material_name": "商品房销售方案（应包含沪房管市[2009]213号文规定的内容，按格式文本书写）",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 4,
+          "material_name": "住宅项目申请销售还需提供一房一价表2份",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 5,
+          "material_name": "商品房销售合同文本（含设备与装修标准附件）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 6,
+          "material_name": "商品住房质量责任承担主体承诺书",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 7,
+          "material_name": "销售人员「上岗证」或「岗位资格证书」",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 8,
+          "material_name": "国有土地使用权出让合同及房地产权证（土地）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 9,
+          "material_name": "建设工程规划许可证及附图（总平面图及分层平面图）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 10,
+          "material_name": "建设工程施工许可证",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 11,
+          "material_name": "建设工程竣工验收备案证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 12,
+          "material_name": "民防建设工程竣工验收备案证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 13,
+          "material_name": "建设工程竣工规划验收合格证",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 14,
+          "material_name": "上海市国有建设用地土地核验合格材料",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 15,
+          "material_name": "建筑面积测绘明细表（实测）",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 16,
+          "material_name": "新建住宅交付使用许可证",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 17,
+          "material_name": "物业管理方案和前期物业管理服务合同",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 18,
+          "material_name": "上海市机动车停车场（库）建设工程竣工验收意见单",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 19,
+          "material_name": "商品住宅配建保障性住房房源移交认定文件",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 20,
+          "material_name": "房地产开发企业营业执照",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        },
+        {
+          "seq": 21,
+          "material_name": "房地产开发企业资质证书",
+          "copies": "1份",
+          "original_or_copy": "复印件",
+          "seal_required": null,
+          "source_id": "S12"
+        }
+      ],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": "自受理之日起",
+        "source_id": "S13"
+      },
+      "local_supplement": "《上海市商品房销售方案备案管理暂行规定》第五条载明「自受理之日起的十日内」[S13]，该数值为规章表述的办理期限，非政务服务网「法定/承诺办结时限」字段，故不填入时限列",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "上海",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "广州",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "广州市增城区住房和城乡建设局 / 荔湾区住房建设和园林局（区级）",
+      "guide_title": "商品房预售许可（广东政务服务网区级事项指南）",
+      "guide_url": "https://www.gdzwfw.gov.cn/portal/v3/guide/11440118007520404A4440114016001",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "受理",
+          "actor": "建管科受理人员",
+          "official_text": "受理时限 1.5 个工作日",
+          "source_id": "S15"
+        }
+      ],
+      "materials": [],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "5 工作日（增城区、荔湾区、花都区）；从化区 3 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S14"
+      },
+      "local_supplement": "受理条件：七层以下（含本数）已完成结构工程并封顶；七层以上（不含本数）已完成三分之二结构工程；已在项目所在地商业银行开设商品房预售款专用帐户 [S14][S17]；荔湾区「是否告知承诺制：是」[S15]",
+      "status": "已找到官方来源（区级）",
+      "conflict_note": "口径冲突，需窗口核验：市级统一办事指南未找到来源，检索到区级事项（增城 5、荔湾 5、花都 5、从化 3 工作日），不得合并为单一市级承诺时限"
+    },
+    {
+      "city": "广州",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "检索命中市级「商品房买卖合同备案」[S16]（法定 20 / 承诺 1 工作日）与广东省内其他市县「商品房现售备案」指南，均非广州市商品房现售备案事项，按规则不纳入正文",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "广州",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "深圳",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "深圳市福田区住房和建设局（区级）",
+      "guide_title": "商品房预售许可（广东政务服务网 / 深圳政务服务网）",
+      "guide_url": "https://static.gdzwfw.gov.cn/portal/guide-pdf/11440304007543278Q4440114016001",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "申请",
+          "actor": "申请人",
+          "official_text": "登录广东省政务服务网深圳市福田区住建局，选择申请办理事项，填报信息、提交电子材料、预约办理时间地点",
+          "source_id": "S18"
+        },
+        {
+          "seq": 2,
+          "node_name": "网上预审",
+          "actor": "区住房和建设局",
+          "official_text": "收到预审申请 2 个工作日内完成网上预审（预审时间不纳入承诺时限）",
+          "source_id": "S18"
+        },
+        {
+          "seq": 3,
+          "node_name": "受理",
+          "actor": "综合窗口",
+          "official_text": "根据预审结果及提交材料当场实施受理，出具受理回执 / 不予受理通知书",
+          "source_id": "S18"
+        },
+        {
+          "seq": 4,
+          "node_name": "材料交接",
+          "actor": "综合窗口 → 区住房和建设局",
+          "official_text": "下午 5:00 前接收的材料当天转交，5:00 后于第二个工作日上午 10:00 前转交",
+          "source_id": "S18"
+        },
+        {
+          "seq": 5,
+          "node_name": "审查",
+          "actor": "审查人",
+          "official_text": "在 2 个工作日内作出审查意见",
+          "source_id": "S18"
+        },
+        {
+          "seq": 6,
+          "node_name": "审批",
+          "actor": "科室负责人",
+          "official_text": "在 2 个工作日内根据审核意见作出审批决定",
+          "source_id": "S18"
+        },
+        {
+          "seq": 7,
+          "node_name": "办结",
+          "actor": "审批部门",
+          "official_text": "审批通过后即时予以办结",
+          "source_id": "S18"
+        },
+        {
+          "seq": 8,
+          "node_name": "送达",
+          "actor": "综合窗口",
+          "official_text": "申请人按约定方式领取或申请邮寄办理结果",
+          "source_id": "S18"
+        }
+      ],
+      "materials": [],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "4 工作日（福田区）",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S17"
+      },
+      "local_supplement": "区内并列口径：大鹏新区 7 工作日 [S20]、前海 8 工作日 [S21]；龙岗区流程为受理后审查 4 工作日（一般审核 3 + 决定 1）、制证 1、送达 1 工作日 [S19]",
+      "status": "已找到官方来源（区级）",
+      "conflict_note": "口径冲突，需窗口核验：各区承诺办结时限 4 / 7 / 8 工作日并列，均为广东政务服务网官方事项指南，不择一采信"
+    },
+    {
+      "city": "深圳",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "深圳市住房和建设局",
+      "guide_title": "商品房现售备案（市级，事项版本 1）",
+      "guide_url": "https://www.gdzwfw.gov.cn/portal/guide/11440300693981103B3442014015001",
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": "20 工作日",
+        "committed": "3 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S22"
+      },
+      "local_supplement": "办理形式 窗口办理；必须现场办理原因「需要提交纸质资料」；南山区、罗湖区、龙华区同类事项同为法定 20 / 承诺 3 工作日 [S23]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "深圳",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "杭州",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "杭州市住房保障和房产管理局",
+      "guide_title": "商品房预售许可证核发",
+      "guide_url": "https://www.zjzwfw.gov.cn/zjservice-fe/#/workguide?localInnerCode=df219c2e-c109-41db-8a78-ad1c27f2deea",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房预售许可申请表",
+          "copies": null,
+          "original_or_copy": "需加盖申请单位公章",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 2,
+          "material_name": "开发企业的营业执照正本和副本",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 3,
+          "material_name": "房地产开发资质证书正本和副本",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 4,
+          "material_name": "土地出让合同或建设用地批准书",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 5,
+          "material_name": "不动产权证书",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 6,
+          "material_name": "建筑工程施工许可证及附件",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 7,
+          "material_name": "建筑工程规划许可证及附件附图",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 8,
+          "material_name": "投入开发建设的资金占工程建设总投资 25% 以上的证明（符合规定要求的工程形象进度鉴证单）",
+          "copies": null,
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S25"
+        },
+        {
+          "seq": 9,
+          "material_name": "商品房预售方案",
+          "copies": null,
+          "original_or_copy": "需加盖申请单位公章",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        },
+        {
+          "seq": 10,
+          "material_name": "预售商品房分层平面图",
+          "copies": null,
+          "original_or_copy": "复印件加盖申请单位公章，并与原件相符",
+          "seal_required": "需加盖申请单位公章",
+          "source_id": "S25"
+        }
+      ],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "10 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S24"
+      },
+      "local_supplement": "裁量基准：在法定期限内（10 日内）作出准予预售的行政许可决定，并自作出决定之日起 10 日内颁发、送达《商品房预售许可证》[S25]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "杭州",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "杭州市余杭区住房和城乡建设局",
+      "guide_title": "商品房现售初始备案（余杭区）",
+      "guide_url": "https://www.zjzwfw.gov.cn/zjservice-fe/#/workguide?localInnerCode=b8599f6c-bea7-4291-83c1-c27c54159f7a&siteCode=330110000000",
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": "20 工作日",
+        "committed": "即办",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S26"
+      },
+      "local_supplement": "受理条件：营业执照与开发资质、土地权属、规划施工许可、已通过竣工验收（浙江政务服务网同事项条目）；市级统一办事指南未找到来源",
+      "status": "已找到官方来源（区级）",
+      "conflict_note": null
+    },
+    {
+      "city": "杭州",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "成都",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "成都市住房和城乡建设局（住房城乡建设行政主管部门）",
+      "guide_title": "成都市商品房预售许可办事指南",
+      "guide_url": "https://cdzj.chengdu.gov.cn/cdzj/c132718/2026-11/02/content_ee47e34e210e4eaa9e97d7dcc1911497.shtml",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "企业营业执照、资质证书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 2,
+          "material_name": "《不动产权登记证书》或《国有土地使用权证书》",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 3,
+          "material_name": "国有土地使用权出让合同（含补充、变更协议及附件）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 4,
+          "material_name": "《建设工程规划许可证》及加盖骑缝章的规划总平图",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 5,
+          "material_name": "施工许可证",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 6,
+          "material_name": "商品房预售方案（含经审核归档的房屋面积测绘报告原件和建立的楼盘表）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 7,
+          "material_name": "公安机关出具的地址证明",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 8,
+          "material_name": "民政部门建筑物名称备案文件或具有重要地理方位意义的住宅区、楼宇地名批准决定书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 9,
+          "material_name": "*抵押权人同意函",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 10,
+          "material_name": "*担保承诺书（暂定资质企业提供）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 11,
+          "material_name": "*联建协议（联建项目提供）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        },
+        {
+          "seq": 12,
+          "material_name": "*涉外建设项目国家安全事项审查意见书（涉外项目提供）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S27"
+        }
+      ],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "4 工作日（四川政务服务网）；办事指南表述「受理后 3 个工作日」",
+        "actual_duration": null,
+        "start_point": "受理后",
+        "source_id": "S28"
+      },
+      "local_supplement": "结果文书 商品房预售许可证；办理结果送达方式 自行打印电子证照；进度查询 建筑（项目）全生命周期管理平台 [S27]",
+      "status": "已找到官方来源",
+      "conflict_note": "口径冲突，需窗口核验：市住建局办事指南「承诺时间 受理后 3 个工作日」[S27] 与四川政务服务网「承诺办结时限 4 个工作日」[S28] 不一致，并列呈现"
+    },
+    {
+      "city": "成都",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "成都市住房和城乡建设局（住房城乡建设行政主管部门）",
+      "guide_title": "成都市商品住房现售备案办事指南",
+      "guide_url": "https://cdzj.chengdu.gov.cn/cdzj/c132718/2026-11/02/content_824dce7d65484de39ba13b3510f2576a.shtml",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "开发企业营业执照、资质证书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 2,
+          "material_name": "《不动产权登记证书》或《国有土地使用权证书》或者使用土地的批准文件",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 3,
+          "material_name": "国有土地使用权出让合同（含补充、变更协议及附件）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 4,
+          "material_name": "《建设工程规划许可证》及加盖骑缝章的规划总平图",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 5,
+          "material_name": "不动产登记证明（商品住房应完成房屋所有权首次登记）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 6,
+          "material_name": "附属设施设备交付使用备案意见书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 7,
+          "material_name": "商品房现售方案",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 8,
+          "material_name": "*民政部门建筑物名称备案文件或具有重要地理方位意义的住宅区、楼宇地名批准决定书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 9,
+          "material_name": "*联建协议（联建项目提供）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        },
+        {
+          "seq": 10,
+          "material_name": "*涉外建设项目国家安全事项审查意见书（涉外项目提供）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S29"
+        }
+      ],
+      "time_limit": {
+        "statutory": null,
+        "committed": "受理后 3 个工作日（办事指南「承诺时间」）",
+        "actual_duration": null,
+        "start_point": "受理后",
+        "source_id": "S29"
+      },
+      "local_supplement": "结果文书 商品房现售备案意见书；办理结果送达方式 自行打印电子证照 [S29]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "成都",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "南京",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "南京市住房保障和房产局",
+      "guide_title": "商品房预售许可·南京市（即办件）",
+      "guide_url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132010001294785933000117050000&type=2&webId=2",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房预售方案",
+          "copies": "1份",
+          "original_or_copy": "原件和复印件；纸质或电子",
+          "seal_required": "内容真实有效，盖公章",
+          "source_id": "S30"
+        },
+        {
+          "seq": 2,
+          "material_name": "建设工程施工合同、进度、进度说明",
+          "copies": "1份",
+          "original_or_copy": "原件和复印件；纸质或电子",
+          "seal_required": "内容真实有效，盖公章",
+          "source_id": "S30"
+        }
+      ],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "1 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S30"
+      },
+      "local_supplement": "同城另一事项条目（webId=13）载「法定 10 工作日 / 承诺 3 工作日，承诺办结时限说明：现场勘查时间除外」，与市级即办件条目并列；受理条件依《城市商品房预售管理办法》第七条六项 [S30]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "南京",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "南京市住房保障和房产局",
+      "guide_title": "商品房现售前房地产开发项目手册及符合商品房现售条件的有关证明文件备案",
+      "guide_url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132010001294785933321017036000&webId=2",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "抵押权人同意书（非必要）",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S31"
+        },
+        {
+          "seq": 2,
+          "material_name": "商品房现售备案表",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S31"
+        },
+        {
+          "seq": 3,
+          "material_name": "物业管理方案",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S31"
+        },
+        {
+          "seq": 4,
+          "material_name": "配套基础设施具备交付使用条件的说明",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S31"
+        },
+        {
+          "seq": 5,
+          "material_name": "拆迁安置落实情况",
+          "copies": "1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S31"
+        },
+        {
+          "seq": 6,
+          "material_name": "建设工程竣工验收备案表",
+          "copies": "1份",
+          "original_or_copy": "原件和复印件",
+          "seal_required": null,
+          "source_id": "S31"
+        }
+      ],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": null,
+      "status": "部分字段有官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "南京",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "苏州",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "苏州市住房和城乡建设局",
+      "guide_title": "商品房预售许可·苏州市",
+      "guide_url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=11320500014149869Y3000117050000&iddept_yw_inf=11320500014149869Y300011705000001&ql_kind=01&webId=3",
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": "10 工作日",
+        "committed": "3 工作日（江苏政务服务网）；10 工作日（市住建局服务清单）",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S32"
+      },
+      "local_supplement": "办理形式 窗口办理、网上办理；到办事现场次数 1（必须到现场办理说明：递交材料）；苏州工业园区规划建设委员会条目载法定 5 / 承诺 5 工作日（园区官网）",
+      "status": "已找到官方来源",
+      "conflict_note": "口径冲突，需窗口核验：[S32] 承诺 3 工作日 与 [S33]（市住建局 2025-04-22 服务清单）承诺 10 工作日 不一致，并列呈现"
+    },
+    {
+      "city": "苏州",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "苏州市住房和城乡建设局",
+      "guide_title": "商品房现售前房地产开发项目手册及符合商品房现售条件的有关证明文件备案",
+      "guide_url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?webId=3&ql_kind=10&iddept_ql_inf=11320500014149869Y3321017036000&type=1",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "提交",
+          "actor": "申请人",
+          "official_text": "办理时限 0 工作日；备案材料完整，材料字迹、图章清晰",
+          "source_id": "S34"
+        },
+        {
+          "seq": 2,
+          "node_name": "受理",
+          "actor": "住建综合窗口",
+          "official_text": "办理时限 1 工作日；材料完整，字迹、图章清晰",
+          "source_id": "S34"
+        },
+        {
+          "seq": 3,
+          "node_name": "办结",
+          "actor": "住建综合窗口",
+          "official_text": "办理时限 4 工作日；资料完整，符合备案程序要求",
+          "source_id": "S34"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "抵押权人同意书（非必要）",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 2,
+          "material_name": "物业管理方案",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 3,
+          "material_name": "配套基础设施具备交付使用条件的说明",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 4,
+          "material_name": "拆迁安置落实情况",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 5,
+          "material_name": "建设工程竣工验收备案表",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 6,
+          "material_name": "建筑工程施工许可证",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 7,
+          "material_name": "建设工程规划许可证",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 8,
+          "material_name": "土地使用权证书、土地出让合同",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 9,
+          "material_name": "企业法人营业执照",
+          "copies": "1份（办理系统调取）",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 10,
+          "material_name": "开发企业资质证书",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 11,
+          "material_name": "房地产开发项目手册（非必要）",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        },
+        {
+          "seq": 12,
+          "material_name": "商品房现售备案表",
+          "copies": "1份",
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S34"
+        }
+      ],
+      "time_limit": {
+        "statutory": "999 工作日",
+        "committed": "5 工作日",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S34"
+      },
+      "local_supplement": null,
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "苏州",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "重庆",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "市住房城乡建设主管部门（中心城区九区）/ 区县住房城乡建设主管部门",
+      "guide_title": "重庆市城镇房地产交易管理条例",
+      "guide_url": "https://fggs.cqrd.gov.cn/details?fileId=47452",
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": "7 工作日（自收到申请之日起）",
+        "actual_duration": null,
+        "start_point": "收到申请之日起",
+        "source_id": "S35"
+      },
+      "local_supplement": "实施意见（渝建〔2026〕27号）：2026-08-28 后新发布出让公告项目申请预售的，单体建筑应完成主体结构封顶；预售楼栋工程形象进度现场查勘由项目所在区县住房城乡建设部门负责 [S36]；江津区「预售许可变更」事项为受理后 5 工作日办结，属变更事项不并入核发时限",
+      "status": "部分字段有官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "重庆",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "市住房城乡建委（中心城区）/ 区县住房城乡建设部门",
+      "guide_title": "关于完善商品房现房销售备案管理的通知（渝建规〔2026〕5号）",
+      "guide_url": "https://zfcxjw.cq.gov.cn/zwgk_166/zfxxgkmls/zcwj/qtwj/202611/t20261106_16367463_jlb.html",
+      "process_nodes": [
+        {
+          "seq": 1,
+          "node_name": "申请",
+          "actor": "房地产开发企业",
+          "official_text": "向住房城乡建设部门提交申请材料",
+          "source_id": "S37"
+        },
+        {
+          "seq": 2,
+          "node_name": "受理与审核",
+          "actor": "住房城乡建设部门",
+          "official_text": "自受理申请之日起 2 个工作日内对申请材料进行审核；符合条件的按幢核发商品房现房销售备案证明",
+          "source_id": "S37"
+        }
+      ],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房现房销售备案申请审批表",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 2,
+          "material_name": "房地产开发企业法人营业执照及资质证书",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 3,
+          "material_name": "土地出让合同",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 4,
+          "material_name": "房屋竣工验收合格证明文件，具备交付条件的有关证明",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 5,
+          "material_name": "不动产权属证书",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 6,
+          "material_name": "房屋面积测绘报告书（实测）",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 7,
+          "material_name": "住宅区、楼宇标准地名命名文件",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 8,
+          "material_name": "公安部门出具的门（楼）牌编号",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 9,
+          "material_name": "制定临时管理规约、签订前期物业服务合同并在项目所在地住房城乡建设部门备案",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        },
+        {
+          "seq": 10,
+          "material_name": "商品房现房销售方案",
+          "copies": null,
+          "original_or_copy": null,
+          "seal_required": null,
+          "source_id": "S37"
+        }
+      ],
+      "time_limit": {
+        "statutory": null,
+        "committed": "2 工作日（自受理申请之日起审核完成）",
+        "actual_duration": null,
+        "start_point": "自受理申请之日起",
+        "source_id": "S37"
+      },
+      "local_supplement": "已办理过预售许可的商品房申请现房销售备案的，需提交上述 1、4、5、6、8、10 项资料；同一预售许可证载明的其它未办理「期转现」楼栋应同步申请预售许可变更 [S37]",
+      "status": "已找到官方来源",
+      "conflict_note": null
+    },
+    {
+      "city": "重庆",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    },
+    {
+      "city": "西安",
+      "matter": "presale",
+      "matter_name_official": "商品住房预售许可",
+      "authority": "曲江新区住房和城乡建设局 / 高新区交通和住房建设局（区级）",
+      "guide_title": "商品房预售许可（陕西政务服务网开发区事项指南）",
+      "guide_url": "https://zwfw.xa.gov.cn/qujiang/bmbs/aztfl/zyzb8/1570630666285039618.html",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "项目立项批复",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 2,
+          "material_name": "工商营业执照（该材料可免提交）",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 3,
+          "material_name": "房地产开发企业资质证",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 4,
+          "material_name": "商品房预售许可申请表",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 5,
+          "material_name": "法人委托书",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 6,
+          "material_name": "土地证",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 7,
+          "material_name": "建设工程规划许可证",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 8,
+          "material_name": "建筑工程施工许可证（该材料可免提交）",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 9,
+          "material_name": "总平面图",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 10,
+          "material_name": "工程施工合同",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 11,
+          "material_name": "房产测绘成果报告",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 12,
+          "material_name": "商品房预售方案",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        },
+        {
+          "seq": 13,
+          "material_name": "商品房预售资金监管协议",
+          "copies": "原件:1份",
+          "original_or_copy": "原件",
+          "seal_required": null,
+          "source_id": "S38"
+        }
+      ],
+      "time_limit": {
+        "statutory": "20 工作日",
+        "committed": "2 工作日（曲江新区）",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S38"
+      },
+      "local_supplement": "区内并列口径：高新区 10 工作日 [S39]、航天基地 10 工作日、航空基地 4 工作日、沣东新城 5 工作日；均标注法定 20 工作日",
+      "status": "已找到官方来源（区级）",
+      "conflict_note": "口径冲突，需窗口核验：市级统一办事指南未找到来源，各开发区承诺办结时限 2 / 4 / 5 / 10 工作日并列，均为陕西政务服务网官方条目"
+    },
+    {
+      "city": "西安",
+      "matter": "spotsale",
+      "matter_name_official": "商品房现售备案",
+      "authority": "西安市住房和城乡建设局（浐灞国际港）/ 高新区交通和住房建设局",
+      "guide_title": "商品房现售备案",
+      "guide_url": "https://zwfw.xa.gov.cn/chanbaguojigang/bmbs/abm/zfjsj388d/2097342936163368961.html",
+      "process_nodes": [],
+      "materials": [
+        {
+          "seq": 1,
+          "material_name": "商品房现售备案申请表",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 2,
+          "material_name": "商品房销售方案",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 3,
+          "material_name": "商品房现售申请法人委托书",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 4,
+          "material_name": "企业法人营业执照（该材料可免提交）",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 5,
+          "material_name": "企业资质证书",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 6,
+          "material_name": "国有土地使用证",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 7,
+          "material_name": "建设项目立项批文",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 8,
+          "material_name": "规划建审总平图",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 9,
+          "material_name": "房屋权属分户表",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 10,
+          "material_name": "委托代理合同",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 11,
+          "material_name": "前期物业服务合同",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        },
+        {
+          "seq": 12,
+          "material_name": "拆迁安置已落实的证明",
+          "copies": "原件:1份；复印件:1份",
+          "original_or_copy": "纸质和电子",
+          "seal_required": null,
+          "source_id": "S41"
+        }
+      ],
+      "time_limit": {
+        "statutory": "20 工作日",
+        "committed": "5 工作日（浐灞国际港、曲江新区）；2 工作日（西咸新区「商品房现房销售备案」）",
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": "S40"
+      },
+      "local_supplement": null,
+      "status": "已找到官方来源（区级）",
+      "conflict_note": "口径冲突，需窗口核验：浐灞国际港/曲江 5 工作日 [S40] 与西咸新区 2 工作日（法定 2）[S42] 并列"
+    },
+    {
+      "city": "西安",
+      "matter": "industrial",
+      "matter_name_official": "工业厂房分割销售",
+      "authority": null,
+      "guide_title": null,
+      "guide_url": null,
+      "process_nodes": [],
+      "materials": [],
+      "time_limit": {
+        "statutory": null,
+        "committed": null,
+        "actual_duration": null,
+        "start_point": null,
+        "source_id": null
+      },
+      "local_supplement": "本轮检索未在该市主管部门官方平台命中「工业厂房分割销售」事项的办事指南或政策原文；检索命中的南阳、临沂、贵港、滕州等制度非本清单城市，按禁止跨城类推规则不纳入",
+      "status": "该事项未见官方制度",
+      "conflict_note": null
+    }
+  ],
+  "_gaps": [
+    {
+      "city": "武汉",
+      "matter": "商品住房预售许可",
+      "missing_fields": "实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "武汉",
+      "matter": "商品房现售备案",
+      "missing_fields": "所需资料、法定时限、承诺办结时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "武汉",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "所需资料、法定时限、承诺办结时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "北京",
+      "matter": "商品住房预售许可",
+      "missing_fields": "实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "北京",
+      "matter": "商品房现售备案",
+      "missing_fields": "实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "北京",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "上海",
+      "matter": "商品住房预售许可",
+      "missing_fields": "法定时限、承诺办结时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "上海",
+      "matter": "商品房现售备案",
+      "missing_fields": "法定时限、承诺办结时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "上海",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "广州",
+      "matter": "商品住房预售许可",
+      "missing_fields": "所需资料、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "广州",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "广州",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "深圳",
+      "matter": "商品住房预售许可",
+      "missing_fields": "所需资料、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "深圳",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、所需资料、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "深圳",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "杭州",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "杭州",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、所需资料、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "杭州",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "成都",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "成都",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、法定时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "成都",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "南京",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "南京",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、法定时限、承诺办结时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "南京",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "苏州",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、所需资料、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "苏州",
+      "matter": "商品房现售备案",
+      "missing_fields": "实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "苏州",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "重庆",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、所需资料、法定时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "重庆",
+      "matter": "商品房现售备案",
+      "missing_fields": "法定时限、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "重庆",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "西安",
+      "matter": "商品住房预售许可",
+      "missing_fields": "流程节点、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "西安",
+      "matter": "商品房现售备案",
+      "missing_fields": "流程节点、实操时长",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    },
+    {
+      "city": "西安",
+      "matter": "工业厂房分割销售",
+      "missing_fields": "流程节点、所需资料、法定时限、承诺办结时限、实操时长、实施主体",
+      "searched_entries": "省/市政务服务网事项库 → 主管部门官网办事指南 → 政策原文（S 台账所列入口）",
+      "blocker": "该字段未见官方页面正文或仅有附件/解读无原文；实操时长无官方公开口径",
+      "suggested_action": "到属地受理窗口或事项库核验现行版本，回查事项版本号与发布日期"
+    }
+  ]
+}

@@ -29,7 +29,8 @@
 - 许可路径判定：预售 vs 现售、商住/工业差异、工业厂房不走商品房预售
 - 政策划断：商品住房按 2026-8-28 新老划断；11 城参数 + 全国框架
 - 条件与材料清单：逐项梳理，带证据等级标记
-- 合规自查：4 个脚本，按城市 + 工规证日判定新旧规、定金上限、五段式输出；投稿入库脚本自动升版本并双仓同步
+- **11 城官方办事指南模板**：`references/city-permit-templates.md` + 同构 `.json`（检索日 2026-12-13），含统一 schema、流程节点/所需资料/完结时间逐城实例、43 条白名单来源台账、33 条缺口清单；查询用 `python3 skills/real-estate-license/scripts/city_permit_query.py --city 武汉 --matter presale`。无来源字段固定写「未找到来源」，不臆造
+- 合规自查：5 个脚本，按城市 + 工规证日判定新旧规、定金上限、五段式输出；投稿入库脚本自动升版本并双仓同步
 - 踩坑红线：来自一线经办的高频退回点与规避动作
 
 使用示例：
@@ -69,8 +70,8 @@ real-estate-license-expert/
 ├── agents/                         # 专家提示词
 ├── skills/real-estate-license/
 │   ├── SKILL.md                    # 资产使用规则
-│   ├── references/                 # 政策/材料/踩坑/案例/质量/变更/投稿流程
-│   └── scripts/                    # 4 个可执行脚本 + data.py
+│   ├── references/                 # 城市官方模板/政策/材料/踩坑/案例/质量/变更/投稿流程
+│   └── scripts/                    # 5 个可执行脚本 + data.py
 ├── .cnb/ISSUE_TEMPLATE/            # CNB 四类投稿表单（主仓）
 ├── .github/ISSUE_TEMPLATE/         # GitHub 镜像引导模板
 ├── contributions/                  # 投稿模板 + 认领榜 + 自动入库草稿
