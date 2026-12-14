@@ -24,6 +24,8 @@
 
 打包分享：`python3 scripts/package_expert.py <expert-dir>`
 
+> 发布包要求：zip 内根目录名须与 `plugin.json` 的 `name` 一致（当前 `real-estate-license-expert-11city`）。本地源目录沿用旧名，故官方打包脚本产出后需把 zip 内首段路径 `real-estate-license-expert/` 改写为新 name 再上传。
+
 ## 能力
 
 - 许可路径判定：预售 vs 现售、商住/工业差异、工业厂房不走商品房预售

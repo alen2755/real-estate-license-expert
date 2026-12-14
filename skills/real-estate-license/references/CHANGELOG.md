@@ -3,7 +3,17 @@
 > 每次内容改动必须升版本（plugin.json + scripts/data.py 同步），并在本文件追加一行。
 > 已发布版本不可被小于或等于的版本覆盖（开放平台发布校验要求）。
 
-## v1.2.1 · 2026-12-14（本次）
+## v1.2.2 · 2026-12-14（本次）
+
+**主题：开放平台专家 ID（name）唯一性冲突修复**
+
+- 上传 v1.2.1 包时平台解析失败：「专家名称 'real-estate-license-expert' 已被占用，请修改 plugin.json 中的 name 字段后重新打包上传」。
+- `plugin.json` 的 `name` 改为 `real-estate-license-expert-11city`，`plugin` 字段同步（校验要求二者相等）；`agentName` 与 `agents/real-estate-license-expert.md` 保持不变（内部引用，不参与平台 ID 唯一性）。
+- 交付包内根目录同步改为新 name，使 zip 根名与 `name` 一致；本地源目录、git 仓库与 marketplace 注册的 `source` 不动，避免重复注册。
+- 打包约定固化到 README：官方 `package_expert.py` 以目录名为 zip 根名，须改写为新 name 再上传，否则后续重打包会退回旧 ID。
+- 版本 1.2.1→1.2.2（plugin.json + data.py），待 validate/register/package。
+
+## v1.2.1 · 2026-12-14
 
 **主题：开放平台名称唯一性冲突修复**
 

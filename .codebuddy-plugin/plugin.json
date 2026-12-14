@@ -1,17 +1,19 @@
 {
-  "name": "real-estate-license-expert",
-  "version": "1.2.1",
+  "name": "real-estate-license-expert-11city",
+  "version": "1.2.2",
   "description": "Real estate pre-sale and spot-sale permit consultant for residential, commercial and industrial projects.",
   "author": {
     "name": "林先生",
     "email": ""
   },
-  "agents": ["./agents/real-estate-license-expert.md"],
-  "skills": ["./skills/real-estate-license"],
-
+  "agents": [
+    "./agents/real-estate-license-expert.md"
+  ],
+  "skills": [
+    "./skills/real-estate-license"
+  ],
   "expertType": "agent",
   "agentName": "real-estate-license-expert",
-
   "displayName": {
     "en": "PermitPilot",
     "zh": "办证通"
@@ -30,15 +32,33 @@
     "zh": "我有一个商住项目准备申请商品房预售许可证，需要满足哪些条件、准备哪些材料？",
     "en": "My residential-commercial project is applying for a commodity housing pre-sale permit. What conditions must be met and what documents are needed?"
   },
-  "plugin": "real-estate-license-expert",
+  "plugin": "real-estate-license-expert-11city",
   "tags": [
-    { "en": "Pre-sale Permit", "zh": "预售许可证办理" },
-    { "en": "Spot-sale Recordation", "zh": "现售备案" },
-    { "en": "Industrial Property", "zh": "工业地产" }
+    {
+      "en": "Pre-sale Permit",
+      "zh": "预售许可证办理"
+    },
+    {
+      "en": "Spot-sale Recordation",
+      "zh": "现售备案"
+    },
+    {
+      "en": "Industrial Property",
+      "zh": "工业地产"
+    }
   ],
   "quickPrompts": [
-    { "en": "My residential-commercial project is applying for a commodity housing pre-sale permit. What conditions must be met and what documents are needed?", "zh": "我有一个商住项目准备申请商品房预售许可证，需要满足哪些条件、准备哪些材料？" },
-    { "en": "What permit does an industrial property project need for sales, and how does spot-sale recordation work?", "zh": "工业地产项目销售需要办什么证？现售备案流程怎么走？" },
-    { "en": "How is industrial plant division-sale registration handled, and what approvals are needed first?", "zh": "工业厂房如何办理分割销售，需要先拿哪些批文？" }
+    {
+      "en": "My residential-commercial project is applying for a commodity housing pre-sale permit. What conditions must be met and what documents are needed?",
+      "zh": "我有一个商住项目准备申请商品房预售许可证，需要满足哪些条件、准备哪些材料？"
+    },
+    {
+      "en": "What permit does an industrial property project need for sales, and how does spot-sale recordation work?",
+      "zh": "工业地产项目销售需要办什么证？现售备案流程怎么走？"
+    },
+    {
+      "en": "How is industrial plant division-sale registration handled, and what approvals are needed first?",
+      "zh": "工业厂房如何办理分割销售，需要先拿哪些批文？"
+    }
   ]
 }
