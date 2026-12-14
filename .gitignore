@@ -9,3 +9,6 @@ Thumbs.db
 # 本地临时文件
 *.tmp
 *.log
+
+# 注册脚本生成的会话标记（本地专用）
+.created-by-session
