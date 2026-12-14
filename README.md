@@ -1,4 +1,4 @@
-# 房地产预售/现售许可证办理专家（办证通 PermitPilot）
+# 房地产预售/现售许可证办理专家·11城版（办证通 PermitPilot）
 
 专注商住及工业地产**预售许可、现售备案**办理的开源 AI 专家。政策、材料、流程、卡点由地产从业者共建，来源可追溯。
 
@@ -20,7 +20,7 @@
    ```bash
    python3 scripts/register_expert.py <expert-dir>
    ```
-3. 在 WorkBuddy「专家」页搜索「房地产预售/现售许可证办理专家」。
+3. 在 WorkBuddy「专家」页搜索「房地产预售/现售许可证办理专家·11城版」。
 
 打包分享：`python3 scripts/package_expert.py <expert-dir>`
 
