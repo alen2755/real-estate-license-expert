@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-VERSION = "1.2.2"
+VERSION = "1.3.0"
 SOURCE_NOTE = "用户实操填报（2026-12-09），非官方条文；以武汉市住房和城市更新局现行规定为准"
 
 # 材料清单：(材料, 出具部门, 关键要求, 常见退回点, 来源, 需核验)
@@ -136,7 +136,54 @@ CITY_PARAMS = {
     "西安": ("实施意见（10-30，西北首个）", "属地住建核查通过", 5, "5%",
              "2027年底", "竣工+水电气热达标", "属地住建",
              "西安实施意见 / 政策框架第3节", True),
+
+    # 33 城覆盖内但无 2026 新版定金/封顶/解监细则参数：**不虚构、不参与判定**（第 9 位 False）
+    "天津": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "石家庄": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "太原": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "呼和浩特": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "沈阳": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "长春": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "哈尔滨": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "合肥": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "福州": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "南昌": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "济南": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "郑州": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "长沙": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "南宁": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "海口": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "贵阳": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "昆明": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "拉萨": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "兰州": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "西宁": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "银川": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
+    "乌鲁木齐": (None, None, None, None, None, None, None,
+             "city-permit-templates.md 官方模板台账（检索日 2026-12-14）", False),
 }
+
 
 # 工业厂房分割参数（与商品房预售体系不同，不可套用住宅逻辑）
 # (分割比例, 最小单元, 关键限制, 来源, 需核验)

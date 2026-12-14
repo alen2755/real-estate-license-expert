@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""查询 11 城 × 3 事项官方办事指南模板（流程 / 材料 / 完结时限）。
+"""查询 33 城 × 3 事项官方办事指南模板（流程 / 材料 / 完结时限）。
 
 数据源：../references/city-permit-templates.json（与 .md 同构、同一数据对象）。
 纯标准库。只做检索与呈现，不推断、不跨城补全、不改写官方表述。
@@ -122,7 +122,7 @@ def cmd_compare(d, matter):
 
 
 def main():
-    p = argparse.ArgumentParser(description="11 城销售许可官方模板查询")
+    p = argparse.ArgumentParser(description="33 城销售许可官方模板查询")
     p.add_argument("--city", help="城市名，如 武汉")
     p.add_argument("--matter", choices=["presale", "spotsale", "industrial"], help="事项代码")
     p.add_argument("--list", action="store_true", help="列出城市 × 事项矩阵与时限")

@@ -1,6 +1,6 @@
 {
   "name": "real-estate-license-expert-11city",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "Real estate pre-sale and spot-sale permit consultant for residential, commercial and industrial projects.",
   "author": {
     "name": "林先生",
@@ -20,7 +20,7 @@
   },
   "profession": {
     "en": "Real Estate Sales Permit Consultant",
-    "zh": "房地产预售/现售许可证办理专家·11城版"
+    "zh": "房地产预售/现售许可证办理专家·全国版"
   },
   "displayDescription": {
     "en": "Specializes in pre-sale and spot-sale permits for residential, commercial and industrial projects, covering filing workflow, document checklists and approval tips.",

@@ -72,14 +72,21 @@ def build_result(a) -> dict:
     era, era_basis, era_note = decide_era(permit_date)
 
     city = a.city
-    known_city = city in CITY_PARAMS
+    known_city = city in CITY_PARAMS and CITY_PARAMS[city][8]
+    template_only = city in CITY_PARAMS and not CITY_PARAMS[city][8]
     ptype = a.type
     if ptype == "industrial":
         era, era_basis, era_note = (
             "不适用", "工业厂房分割不走商品房预售许可",
             "商品住房 8-28 新老划断不适用于工业厂房；以宗地出让合同与属地分割政策为准。")
-    note = SOURCE_NOTE if (not city or city == "武汉") else \
-        "用户实操填报（2026-12-09），非官方条文；以项目所在地住建/自然资源部门现行规定为准"
+    if city and city == "武汉":
+        note = SOURCE_NOTE
+    elif template_only:
+        note = "33 城官方办事指南模板（检索日 2026-12-14）；该城新版细则参数未找到来源，不参与判定"
+    elif not city:
+        note = SOURCE_NOTE
+    else:
+        note = "用户实操填报（2026-12-09），非官方条文；以项目所在地住建/自然资源部门现行规定为准"
     result = {
         "数据版本": VERSION, "说明": note,
         "项目条件": {k: ("是" if v else "否/未指定") for k, v in flags.items()},
@@ -146,8 +153,16 @@ def build_result(a) -> dict:
             checks.insert(0, {"核验项": f"{city}定金上限/封顶认定/解监时点/过渡期",
                               "填报": f"{cap_display}；{transition}；{release}",
                               "来源": src, "状态": "需核验"})
+        elif template_only:
+            result["城市参数"] = {
+                "状态": "[需核验] 该城已纳入 33 城官方办事指南模板，但无 2026 新版定金/封顶/解监细则参数；不参与判定",
+                "查询方式": "python3 scripts/city_permit_query.py --city %s --matter presale --with-url" % city,
+            }
+            result["定金比对"] = "无城市参数，未做上限比对；不以其他城市参数或通用做法补齐。"
+            checks.insert(0, {"核验项": f"{city}定金上限/封顶认定/解监时点/过渡期",
+                              "填报": "未找到来源", "来源": "city-permit-templates.md", "状态": "需核验"})
         else:
-            result["城市参数"] = {"状态": "未指定城市或城市不在参数表，只输出国家底线"}
+            result["城市参数"] = {"状态": "未指定城市或城市不在 33 城清单，只输出国家底线"}
             result["定金比对"] = "无城市参数，未做上限比对。"
         if a.unfinished:
             result["路径提示"] = "未竣工验收：走预售许可（须先达到封顶认定）；已竣工且完成首次登记方可走现售备案。"

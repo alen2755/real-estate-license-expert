@@ -1,4 +1,4 @@
-# 房地产预售/现售许可证办理专家·11城版（办证通 PermitPilot）
+# 房地产预售/现售许可证办理专家·全国版（办证通 PermitPilot）
 
 专注商住及工业地产**预售许可、现售备案**办理的开源 AI 专家。政策、材料、流程、卡点由地产从业者共建，来源可追溯。
 
@@ -20,7 +20,7 @@
    ```bash
    python3 scripts/register_expert.py <expert-dir>
    ```
-3. 在 WorkBuddy「专家」页搜索「房地产预售/现售许可证办理专家·11城版」。
+3. 在 WorkBuddy「专家」页搜索「房地产预售/现售许可证办理专家·全国版」。
 
 打包分享：`python3 scripts/package_expert.py <expert-dir>`
 
@@ -29,9 +29,9 @@
 ## 能力
 
 - 许可路径判定：预售 vs 现售、商住/工业差异、工业厂房不走商品房预售
-- 政策划断：商品住房按 2026-8-28 新老划断；11 城参数 + 全国框架
+- 政策划断：商品住房按 2026-8-28 新老划断；33 城覆盖 + 全国框架
 - 条件与材料清单：逐项梳理，带证据等级标记
-- **11 城官方办事指南模板**：`references/city-permit-templates.md` + 同构 `.json`（检索日 2026-12-13），含统一 schema、流程节点/所需资料/完结时间逐城实例、43 条白名单来源台账、33 条缺口清单；查询用 `python3 skills/real-estate-license/scripts/city_permit_query.py --city 武汉 --matter presale`。无来源字段固定写「未找到来源」，不臆造
+- **33 城官方办事指南模板**：`references/city-permit-templates.md` + 同构 `.json`（检索日 2026-12-14；首轮 2026-12-13），含统一 schema、99 个逐城实例、94 条白名单来源台账、99 条缺口清单；查询用 `python3 skills/real-estate-license/scripts/city_permit_query.py --city 武汉 --matter presale`。无来源字段固定写「未找到来源」，不臆造
 - 合规自查：5 个脚本，按城市 + 工规证日判定新旧规、定金上限、五段式输出；投稿入库脚本自动升版本并双仓同步
 - 踩坑红线：来自一线经办的高频退回点与规避动作
 
